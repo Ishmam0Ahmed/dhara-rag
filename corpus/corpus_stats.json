@@ -1,0 +1,170 @@
+{
+  "sources": [
+    {
+      "law_id": "constitution",
+      "lang": "en",
+      "kind": "bdlaws",
+      "act_id": 367,
+      "ok": true,
+      "title": "The Constitution of the People's Republic of Bangladesh",
+      "fetched_from": "http://bdlaws.minlaw.gov.bd/act-print-367.html",
+      "sha1": "cc0cbc7b8593c4ce33a521c9c9e1b8f0a38f1e64",
+      "n_rows": 170,
+      "seconds": 24.8,
+      "n_sections_kept": 166,
+      "n_dropped_omitted_or_unnumbered": 4
+    },
+    {
+      "law_id": "constitution",
+      "lang": "bn",
+      "kind": "bdlaws",
+      "act_id": 957,
+      "ok": true,
+      "title": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান",
+      "fetched_from": "http://bdlaws.minlaw.gov.bd/act-print-957.html",
+      "sha1": "8b261509dbf7a4ff2d83249369f82e85e2c097a2",
+      "n_rows": 170,
+      "seconds": 25.3,
+      "n_sections_kept": 166,
+      "n_dropped_omitted_or_unnumbered": 4
+    },
+    {
+      "law_id": "labour",
+      "lang": "bn",
+      "kind": "bdlaws",
+      "act_id": 952,
+      "ok": true,
+      "title": "বাংলাদেশ শ্রম আইন, ২০০৬",
+      "fetched_from": "http://bdlaws.minlaw.gov.bd/act-print-952.html",
+      "sha1": "5717ef28b5380682c0806d4b3e13fdcc3ae40ae7",
+      "n_rows": 369,
+      "seconds": 63.8,
+      "n_sections_kept": 368,
+      "n_dropped_omitted_or_unnumbered": 1
+    },
+    {
+      "law_id": "income_tax",
+      "lang": "bn",
+      "kind": "bdlaws",
+      "act_id": 1429,
+      "ok": true,
+      "title": "আয়কর আইন, ২০২৩",
+      "fetched_from": "http://bdlaws.minlaw.gov.bd/act-print-1429.html",
+      "sha1": "bba7f78c78fbb239b30cd6a59ed4ecc4cc034539",
+      "n_rows": 354,
+      "seconds": 65.3,
+      "n_sections_kept": 348,
+      "n_dropped_omitted_or_unnumbered": 6
+    },
+    {
+      "law_id": "income_tax",
+      "lang": "en",
+      "kind": "pdf",
+      "url": "https://nbr.gov.bd/uploads/acts/Income_tax_act_2023.pdf",
+      "note": "Authentic English Text, SRO No-404-Law/2025 (16 Oct 2025)",
+      "ok": true,
+      "title": "Income Tax Act, 2023",
+      "fetched_from": "https://nbr.gov.bd/uploads/acts/Income_tax_act_2023.pdf",
+      "sha1": "11fd71a72c91b556270a8bb750108f6cc255e996",
+      "pdf_stats": {
+        "n_raw_lines": 12489,
+        "dropped_garbage": 1429,
+        "dropped_footnote": 170,
+        "n_sections": 327,
+        "stopped_at_schedule": true,
+        "n_part_headings": 16
+      },
+      "n_rows": 327,
+      "seconds": 1.2,
+      "n_sections_kept": 327,
+      "n_dropped_omitted_or_unnumbered": 0
+    }
+  ],
+  "n_sections": 1375,
+  "n_chunks": 1702,
+  "by_doc": {
+    "constitution:bn": 166,
+    "constitution:en": 166,
+    "income_tax:bn": 348,
+    "income_tax:en": 327,
+    "labour:bn": 368
+  },
+  "chunks_by_doc": {
+    "constitution:bn": 175,
+    "constitution:en": 176,
+    "income_tax:bn": 453,
+    "income_tax:en": 453,
+    "labour:bn": 445
+  },
+  "alignment": {
+    "constitution": {
+      "en": 166,
+      "bn": 166,
+      "both": 166,
+      "only_en": [],
+      "only_bn": []
+    },
+    "labour": {
+      "en": 0,
+      "bn": 368,
+      "both": 0,
+      "only_en": [],
+      "only_bn": [
+        "1",
+        "10",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "11",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116"
+      ]
+    },
+    "income_tax": {
+      "en": 327,
+      "bn": 348,
+      "both": 324,
+      "only_en": [
+        "20",
+        "341",
+        "98"
+      ],
+      "only_bn": [
+        "112A",
+        "126",
+        "130",
+        "130A",
+        "135",
+        "137A",
+        "138A",
+        "153A",
+        "170",
+        "170A",
+        "171",
+        "174",
+        "175",
+        "183",
+        "200A",
+        "290",
+        "291",
+        "293",
+        "334",
+        "56A"
+      ]
+    }
+  },
+  "section_chars_median": 616,
+  "snapshot_date": "2026-12-22"
+}

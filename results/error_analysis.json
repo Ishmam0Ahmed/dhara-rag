@@ -1,0 +1,887 @@
+{
+  "retrieval_miss": {
+    "count": 7,
+    "examples": [
+      {
+        "qid": "q0067",
+        "qtype": "bn",
+        "question": "শ্রম আদালত কতদিন মধ্যে আপীলের সিদ্ধান্ত প্রকাশ করতে হবে?",
+        "gold": [
+          "Labour Act §173"
+        ],
+        "reference": "আপীলের সিদ্ধান্ত প্রকাশের সময়সীমা নির্ধারণ করা হয়নি।",
+        "answer": "ট্রাইব্যুনালের রায় আপীল দায়ের করিবার ৬০ দিনের মধ্যে প্রদান করা হইবে [Labour Act §218 (১১)]।",
+        "retrieved": [
+          "Labour Act §218",
+          "Labour Act §217",
+          "Labour Act §216",
+          "Labour Act §216",
+          "Labour Act §135"
+        ],
+        "judge": {
+          "qid": "q0067",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "model answer provides incorrect information about the time limit for appellate decision",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "ট্রাইব্যুনালের রায় আপীল দায়ের করিবার ৬০ দিনের মধ্যে প্রদান করা হইবে"
+          ]
+        }
+      },
+      {
+        "qid": "q0091",
+        "qtype": "xl_bn2en",
+        "question": "বাংলাদেশে সার্বভৌমত্ব প্রতিরক্ষা করতে কোন আইন কার্যকর হয়?",
+        "gold": [
+          "Constitution Art. 39"
+        ],
+        "reference": "বাংলাদেশে সার্বভৌমত্ব প্রতিরক্ষার জন্য সংবিধানের ৩৯ নং অ্যার্টিকেল কার্যকর।",
+        "answer": "বাংলাদেশে সার্বভৌমত্ব প্রতিরক্ষা করতে সংবিধান কার্যকর হয় [Constitution Art. 25]। সংবিধানের অনুচ্ছেদ 25 বলেছে যে রাষ্ট্র আন্তর্জাতিক শান্তি, নিরাপত্তা ও সংহতির উন্নয়নে জাতীয় সার্বভৌমত্ব ও সমতার প্রতি শ্রদ্ধা প্রদর্শন করবে [Constitution Art. 25]।",
+        "retrieved": [
+          "Constitution Art. 61",
+          "Constitution Art. 25",
+          "Constitution Art. 7",
+          "Constitution Art. 62",
+          "Constitution Art. 149"
+        ],
+        "judge": {
+          "qid": "q0091",
+          "system": "rag",
+          "correct": "unparseable",
+          "correct_reason": "",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "বাংলাদেশে সার্বভৌমত্ব প্রতিরক্ষা করতে সংবিধান কার্যকর হয়"
+          ]
+        }
+      },
+      {
+        "qid": "q0092",
+        "qtype": "xl_bn2en",
+        "question": "আয়কর আইন, ২০২৩ এ কোন ক্ষেত্রে আয়ের পরিমাণ বৃদ্ধি করা হতে পারে?",
+        "gold": [
+          "Income Tax Act §231"
+        ],
+        "reference": "যখন কোন অ্যাসেস্সি আয়কর ব্যবস্থা ব্যবহার করে আয়কর লাভ করে তখন আয়ের পরিমাণ বৃদ্ধি করা হতে পারে।",
+        "answer": "আয়কর আইন, ২০২৩ এ আয়ের পরিমাণ বৃদ্ধি করা হতে পারে যখন বৈদেশিক করের অংশ বাংলাদেশ করের বিপরীতে রেয়াত অনুমোদিত না হয় [Income Tax Act §248 (৩)]।",
+        "retrieved": [
+          "Income Tax Act §248",
+          "Income Tax Act §284",
+          "Income Tax Act §289",
+          "Income Tax Act §2",
+          "Income Tax Act §56"
+        ],
+        "judge": {
+          "qid": "q0092",
+          "system": "rag",
+          "correct": "unparseable",
+          "correct_reason": "",
+          "faithful": "unparseable",
+          "unsupported_claims": []
+        }
+      },
+      {
+        "qid": "q0098",
+        "qtype": "xl_bn2en",
+        "question": "আয়কর আইন, ২০২৩ এ কোন শর্তে কর ছাড় প্রদান করা হয় না?",
+        "gold": [
+          "Income Tax Act §55"
+        ],
+        "reference": "সম্পূর্ণ ব্যবসার আয়ের ৪% বা ২% বা অতিরিক্ত ব্যবসার আয়ের জন্য সাংস্কৃতিক খরচ করা হয় না।",
+        "answer": "অনুমোদিত কর অবকাশপ্রাপ্ত সত্তা যদি ধারা ৮১ এর শর্তগুলো প্রতিপালনে ব্যর্থ হয়, তবে কর ছাড় প্রদান করা হয় না [Income Tax Act §85].",
+        "retrieved": [
+          "Income Tax Act §81",
+          "Income Tax Act §85",
+          "Income Tax Act §76",
+          "Income Tax Act §212",
+          "Income Tax Act §156"
+        ],
+        "judge": {
+          "qid": "q0098",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "model answer contradicts the reference answer",
+          "faithful": "fully_supported",
+          "unsupported_claims": []
+        }
+      },
+      {
+        "qid": "q0109",
+        "qtype": "xl_en2bn",
+        "question": "Under the Bangladesh Labour Act, 2006, who must comply with decisions from the Labour Court?",
+        "gold": [
+          "Labour Act §222"
+        ],
+        "reference": "All parties involved in the dispute, including employees, employers, and any appointed representatives.",
+        "answer": "Under the Bangladesh Labour Act, 2006, employers must comply with decisions from the Labour Court [Labour Act §353].",
+        "retrieved": [
+          "Labour Act §353",
+          "Constitution Art. 102",
+          "Constitution Art. 105",
+          "Constitution Art. 103",
+          "Constitution Art. 152"
+        ],
+        "judge": {
+          "qid": "q0109",
+          "system": "rag",
+          "correct": "partially_correct",
+          "correct_reason": "The model answer only mentions employers, while the reference answer includes all parties involved in the dispute.",
+          "faithful": "not_supported",
+          "unsupported_claims": [
+            "Under the Bangladesh Labour Act, 2006, employers must comply with decisions from the Labour Court [Labour Act §353]"
+          ]
+        }
+      },
+      {
+        "qid": "q0112",
+        "qtype": "xl_en2bn",
+        "question": "Under the Bangladesh Labour Act, 2006, who has priority in claiming unpaid wages when a company is liquidated?",
+        "gold": [
+          "Labour Act §271"
+        ],
+        "reference": "Unpaid wages have priority over other debts during company liquidation under the Bangladesh Labour Act, 2006.",
+        "answer": "The priority in claiming unpaid wages when a company is liquidated is given to the employees under the Bangladesh Labour Act, 2006 [Labour Act §121].",
+        "retrieved": [
+          "Labour Act §124A",
+          "Labour Act §132",
+          "Labour Act §121",
+          "Labour Act §136",
+          "Labour Act §131"
+        ],
+        "judge": {
+          "qid": "q0112",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "The model answer correctly identifies that employees have priority in claiming unpaid wages under the Bangladesh Labour Act, 2006.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "The priority in claiming unpaid wages when a company is liquidated is given to the employees under the Bangladesh Labour Act, 2006 [Labour Act §121]"
+          ]
+        }
+      },
+      {
+        "qid": "q0125",
+        "qtype": "xl_en2bn",
+        "question": "Under the Bangladesh Labour Act, 2006, how long can a labor dispute remain unresolved before it is considered settled?",
+        "gold": [
+          "Labour Act §212"
+        ],
+        "reference": "A labor dispute under Section 212 becomes settled if not resolved within the specified time or date, and no new dispute can be raised for one year from the settlement date.",
+        "answer": "Under the Bangladesh Labour Act, 2006, a labor dispute may remain unresolved for up to three months before it is considered settled [Labour Act §210 (9)]. If no resolution is reached within this period, the conciliation process is deemed unsuccessful [Labour Act §210 (9)].",
+        "retrieved": [
+          "Labour Act §216",
+          "Labour Act §216",
+          "Labour Act §210",
+          "Labour Act §218",
+          "Labour Act §210"
+        ],
+        "judge": {
+          "qid": "q0125",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "The model answer incorrectly states the time period for a labor dispute to be considered settled as three months, while the reference answer specifies that the dispute becomes settled if not resolved within the specified time or date.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "Under the Bangladesh Labour Act, 2006, a labor dispute may remain unresolved for up to three months before it is considered settled [Labour Act §210 (9)]"
+          ]
+        }
+      }
+    ]
+  },
+  "wrong_or_missing_citation": {
+    "count": 8,
+    "examples": [
+      {
+        "qid": "q0003",
+        "qtype": "en",
+        "question": "Which authority is responsible for handling tax appeals under the Income Tax Act, 2023?",
+        "gold": [
+          "Income Tax Act §4"
+        ],
+        "reference": "The Commissioner of Taxes (Appeals) handles tax appeals under the Income Tax Act, 2023.",
+        "answer": "The Appellate Income Tax Authority is responsible for handling tax appeals under the Income Tax Act, 2023 [Income Tax Act §288].",
+        "retrieved": [
+          "Income Tax Act §4",
+          "Income Tax Act §288",
+          "Income Tax Act §289",
+          "Income Tax Act §289",
+          "Income Tax Act §286"
+        ],
+        "judge": {
+          "qid": "q0003",
+          "system": "rag",
+          "correct": "partially_correct",
+          "correct_reason": "The model answer refers to an incorrect authority and includes a citation that is not present in the reference answer.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "The Appellate Income Tax Authority is responsible for handling tax appeals under the Income Tax Act, 2023"
+          ]
+        }
+      },
+      {
+        "qid": "q0029",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, what percentage of total income can be donated under Part 2 of the Sixth Schedule to be excluded from tax liability?",
+        "gold": [
+          "Income Tax Act §77"
+        ],
+        "reference": "Up to 10% of the total income, before deducting the donation, can be excluded from tax liability if donated under Part 2 of the Sixth Schedule.",
+        "answer": "Under the Income Tax Act, 2023, the total amount of donation under Part 2 of the Sixth Schedule shall not exceed 10% (ten percent) of the total income shown before deducting the donation [Income Tax Act §2(2)(2)].",
+        "retrieved": [
+          "Income Tax Act §77",
+          "Income Tax Act §2",
+          "Income Tax Act §124",
+          "Income Tax Act §76",
+          "Income Tax Act §49"
+        ],
+        "judge": {
+          "qid": "q0029",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "The model answer correctly states the 10% limit for donations under Part 2 of the Sixth Schedule.",
+          "faithful": "not_supported",
+          "unsupported_claims": [
+            "Under the Income Tax Act, 2023, the total amount of donation under Part 2 of the Sixth Schedule shall not exceed 10% (ten percent) of the total income shown before deducting the donation [Income Tax Act §2(2)(2)]"
+          ]
+        }
+      },
+      {
+        "qid": "q0032",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, can a taxpayer appeal if they have not filed a return but have paid 10% of the tax determined by the Deputy Commissioner?",
+        "gold": [
+          "Income Tax Act §286"
+        ],
+        "reference": "Yes, if the taxpayer paid 10% of the tax before filing the appeal and can show sufficient reason for not paying earlier, the appellate authority may allow the appeal.",
+        "answer": "Under the Income Tax Act, 2023, a taxpayer cannot appeal if they have not filed a return but have paid 10% of the tax determined by the Deputy Commissioner of Taxes. [Income Tax Act §289(2)]",
+        "retrieved": [
+          "Income Tax Act §286",
+          "Income Tax Act §289",
+          "Income Tax Act §289",
+          "Income Tax Act §271",
+          "Income Tax Act §289"
+        ],
+        "judge": {
+          "qid": "q0032",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "the model answer contradicts the reference answer by stating the taxpayer cannot appeal when the reference says they may be allowed to appeal under certain conditions",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "Under the Income Tax Act, 2023, a taxpayer cannot appeal if they have not filed a return but have paid 10% of the tax determined by the Deputy Commissioner of Taxes."
+          ]
+        }
+      },
+      {
+        "qid": "q0055",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, who can assess a taxpayer's income if their accounts are incomplete or not properly maintained?",
+        "gold": [
+          "Income Tax Act §75"
+        ],
+        "reference": "The Deputy Commissioner of Taxes can assess the taxpayer's income in any manner they deem fit.",
+        "answer": "The Deputy Commissioner of Taxes can assess a taxpayer's income if their accounts are incomplete or not properly maintained [Income Tax Act §182]. The Deputy Commissioner of Taxes may assess the income-tax payable in such cases [Income Tax Act §182]. The Deputy Commissioner of Taxes may also assess provisional tax on the total income of the assessee in any income year [Income Tax Act §185]. The Deputy Commissioner of Taxes may assess the tax of any person on the spot if such person has taxable income and has failed to perform or comply with any provision of this Act [Income Tax Act §195].",
+        "retrieved": [
+          "Income Tax Act §75",
+          "Income Tax Act §195",
+          "Income Tax Act §182",
+          "Income Tax Act §185",
+          "Income Tax Act §182"
+        ],
+        "judge": {
+          "qid": "q0055",
+          "system": "rag",
+          "correct": "partially_correct",
+          "correct_reason": "The model answer includes additional sections (§182, §185, §195) not mentioned in the reference answer, which may provide more detail but could be considered extraneous information.",
+          "faithful": "fully_supported",
+          "unsupported_claims": []
+        }
+      },
+      {
+        "qid": "q0069",
+        "qtype": "bn",
+        "question": "বাংলাদেশে স্বর্ণ ক্রয়ে কত শতাংশ উৎসে কর দিতে হয়?",
+        "gold": [
+          "Income Tax Act §112A"
+        ],
+        "reference": "স্বর্ণ ক্রয়ে ০.৫% উৎসে কর দিতে হয়।",
+        "answer": "বাংলাদেশে স্বর্ণ ক্রয়ে ০.৫% শতাংশ উৎসে কর দিতে হয় [১১২ক]।",
+        "retrieved": [
+          "Income Tax Act §112A",
+          "Income Tax Act §163",
+          "Income Tax Act §133",
+          "Income Tax Act §88",
+          "Income Tax Act §102"
+        ],
+        "judge": {
+          "qid": "q0069",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "the model answer correctly states the rate and references the relevant section.",
+          "faithful": "fully_supported",
+          "unsupported_claims": []
+        }
+      },
+      {
+        "qid": "q0101",
+        "qtype": "xl_bn2en",
+        "question": "বাংলাদেশে সহায়তাকারী আদালতের কর্মকর্তাদের নিয়োগ কে করেন?",
+        "gold": [
+          "Constitution Art. 115"
+        ],
+        "reference": "বাংলাদেশে সহায়তাকারী আদালতের কর্মকর্তাদের নিয়োগ প্রেসিডেন্ট করেন। এ নিয়োগ প্রেসিডেন্টের নির্দেশনায় হয়।",
+        "answer": "বাংলাদেশে সহায়তাকারী আদালতের কর্মকর্তাদের নিয়োগ প্রধান বিচারপতি করেন [Constitution Art. 112].",
+        "retrieved": [
+          "Constitution Art. 115",
+          "Constitution Art. 95",
+          "Constitution Art. 113",
+          "Constitution Art. 113",
+          "Constitution Art. 112"
+        ],
+        "judge": {
+          "qid": "q0101",
+          "system": "rag",
+          "correct": "unparseable",
+          "correct_reason": "",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "বাংলাদেশে সহায়তাকারী আদালতের কর্মকর্তাদের নিয়োগ প্রধান বিচারপতি করেন"
+          ]
+        }
+      },
+      {
+        "qid": "q0118",
+        "qtype": "xl_en2bn",
+        "question": "Under the Bangladesh Labour Act, 2006, how many workers require a canteen for meals?",
+        "gold": [
+          "Labour Act §93"
+        ],
+        "reference": "The Bangladesh Labour Act, 2006 requires a canteen for workplaces with more than 25 workers.",
+        "answer": "Under the Bangladesh Labour Act, 2006, a canteen is required if the institution employs generally more than 100 workers [Labour Act §92 (1)].",
+        "retrieved": [
+          "Labour Act §93",
+          "Labour Act §92",
+          "Labour Act §1",
+          "Labour Act §89",
+          "Labour Act §274"
+        ],
+        "judge": {
+          "qid": "q0118",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "The model answer states 100 workers, whereas the reference answer states 25 workers.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "a canteen is required if the institution employs generally more than 100 workers"
+          ]
+        }
+      },
+      {
+        "qid": "q0124",
+        "qtype": "xl_en2bn",
+        "question": "Under the Bangladesh Labour Act, 2006, must existing contractor organizations register with the government within six months?",
+        "gold": [
+          "Labour Act §3A"
+        ],
+        "reference": "Yes, all existing contractor organizations must register with the government within six months under Section 3A(2).",
+        "answer": "Yes, existing contractor organizations must register with the government within six months under the Labour Act §3A [3A].",
+        "retrieved": [
+          "Labour Act §3A",
+          "Labour Act §326",
+          "Labour Act §185A",
+          "Labour Act §179",
+          "Labour Act §182"
+        ],
+        "judge": {
+          "qid": "q0124",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "The model answer correctly states the requirement for registration within six months as per the reference answer.",
+          "faithful": "fully_supported",
+          "unsupported_claims": []
+        }
+      }
+    ]
+  },
+  "unsupported_claims": {
+    "count": 44,
+    "examples": [
+      {
+        "qid": "q0003",
+        "qtype": "en",
+        "question": "Which authority is responsible for handling tax appeals under the Income Tax Act, 2023?",
+        "gold": [
+          "Income Tax Act §4"
+        ],
+        "reference": "The Commissioner of Taxes (Appeals) handles tax appeals under the Income Tax Act, 2023.",
+        "answer": "The Appellate Income Tax Authority is responsible for handling tax appeals under the Income Tax Act, 2023 [Income Tax Act §288].",
+        "retrieved": [
+          "Income Tax Act §4",
+          "Income Tax Act §288",
+          "Income Tax Act §289",
+          "Income Tax Act §289",
+          "Income Tax Act §286"
+        ],
+        "judge": {
+          "qid": "q0003",
+          "system": "rag",
+          "correct": "partially_correct",
+          "correct_reason": "The model answer refers to an incorrect authority and includes a citation that is not present in the reference answer.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "The Appellate Income Tax Authority is responsible for handling tax appeals under the Income Tax Act, 2023"
+          ]
+        }
+      },
+      {
+        "qid": "q0005",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, what tax rate applies when a specified person pays a resident contractor for manufacturing services starting July 1, 2024?",
+        "gold": [
+          "Income Tax Act §89"
+        ],
+        "reference": "Tax at a rate not exceeding 10% on the base value is deducted from payments for manufacturing services starting July 1, 2024.",
+        "answer": "Under the Income Tax Act, 2023, the tax rate applicable when a specified person pays a resident contractor for manufacturing services starting July 1, 2024, is 10% on the base value [Income Tax Act §89].",
+        "retrieved": [
+          "Income Tax Act §89",
+          "Income Tax Act §124",
+          "Income Tax Act §102",
+          "Income Tax Act §142",
+          "Income Tax Act §163"
+        ],
+        "judge": {
+          "qid": "q0005",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "The model answer correctly states the tax rate and the effective date as per the reference answer.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "Under the Income Tax Act, 2023"
+          ]
+        }
+      },
+      {
+        "qid": "q0008",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, what percentage of tax is deducted from insurance commission payments made to a resident?",
+        "gold": [
+          "Income Tax Act §100"
+        ],
+        "reference": "Tax is deducted at a rate of 5% from insurance commission payments made to a resident under the Income Tax Act, 2023.",
+        "answer": "Under the Income Tax Act, 2023, tax is deducted from insurance commission payments made to a resident at the rate of 5% [Income Tax Act §100].",
+        "retrieved": [
+          "Income Tax Act §100",
+          "Income Tax Act §99",
+          "Income Tax Act §101",
+          "Income Tax Act §94",
+          "Income Tax Act §95"
+        ],
+        "judge": {
+          "qid": "q0008",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "The model answer correctly states the tax rate of 5% as per the reference answer.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "Under the Income Tax Act, 2023"
+          ]
+        }
+      },
+      {
+        "qid": "q0013",
+        "qtype": "en",
+        "question": "What are the qualifications for becoming a member of Parliament in Bangladesh according to the Constitution?",
+        "gold": [
+          "Constitution Art. 66"
+        ],
+        "reference": "To be eligible, one must be a Bangladeshi citizen aged 25 or older, not disqualified under Article 66(2), and not holding an office of profit unless exempted.",
+        "answer": "To become a member of Parliament in Bangladesh, a person must be a citizen of Bangladesh and have attained the age of twenty-five years [Constitution Art. 66(1)]. They must not be declared by a competent court to be of unsound mind [Constitution Art. 66(2)(c)], nor an undischarged insolvent [Constitution Art. 66(2)(b)], nor have acquired the citizenship of, or affirmed or acknowledged allegiance to, a foreign state [Constitution Art. 66(2)(c)]. Additionally, they must not have been convicted of any offence under the Bangladesh Collaborators (Special Tribunals) Order, 1972 [Constitution Art. 66(2)(e)].",
+        "retrieved": [
+          "Constitution Art. 66",
+          "Constitution Art. 122",
+          "Constitution Art. 65",
+          "Constitution Art. 48",
+          "Constitution Art. 69"
+        ],
+        "judge": {
+          "qid": "q0013",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "The model answer correctly includes the key qualifications from the reference answer and provides additional relevant details without contradiction.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "nor have acquired the citizenship of, or affirmed or acknowledged allegiance to, a foreign state [Constitution Art. 66(2)(c)]"
+          ]
+        }
+      },
+      {
+        "qid": "q0019",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, what tax rate applies to the purchase of power by the Bangladesh Power Development Board or other power distributors?",
+        "gold": [
+          "Income Tax Act §114"
+        ],
+        "reference": "The tax rate is 6% on the amount payable at the time of payment for the purchase of power.",
+        "answer": "Under the Income Tax Act, 2023, the tax rate applicable to the purchase of power by the Bangladesh Power Development Board or other power distributors is 6% [Income Tax Act §114].",
+        "retrieved": [
+          "Income Tax Act §114",
+          "Income Tax Act §117",
+          "Income Tax Act §96",
+          "Income Tax Act §102",
+          "Income Tax Act §119"
+        ],
+        "judge": {
+          "qid": "q0019",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "The model answer correctly states the tax rate as 6% for the purchase of power by the Bangladesh Power Development Board or other power distributors under the Income Tax Act, 2023.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "Under the Income Tax Act, 2023"
+          ]
+        }
+      },
+      {
+        "qid": "q0029",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, what percentage of total income can be donated under Part 2 of the Sixth Schedule to be excluded from tax liability?",
+        "gold": [
+          "Income Tax Act §77"
+        ],
+        "reference": "Up to 10% of the total income, before deducting the donation, can be excluded from tax liability if donated under Part 2 of the Sixth Schedule.",
+        "answer": "Under the Income Tax Act, 2023, the total amount of donation under Part 2 of the Sixth Schedule shall not exceed 10% (ten percent) of the total income shown before deducting the donation [Income Tax Act §2(2)(2)].",
+        "retrieved": [
+          "Income Tax Act §77",
+          "Income Tax Act §2",
+          "Income Tax Act §124",
+          "Income Tax Act §76",
+          "Income Tax Act §49"
+        ],
+        "judge": {
+          "qid": "q0029",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "The model answer correctly states the 10% limit for donations under Part 2 of the Sixth Schedule.",
+          "faithful": "not_supported",
+          "unsupported_claims": [
+            "Under the Income Tax Act, 2023, the total amount of donation under Part 2 of the Sixth Schedule shall not exceed 10% (ten percent) of the total income shown before deducting the donation [Income Tax Act §2(2)(2)]"
+          ]
+        }
+      },
+      {
+        "qid": "q0030",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, what tax rate applies when a bank pays commission to a foreign buyer's agent from export proceeds?",
+        "gold": [
+          "Income Tax Act §116"
+        ],
+        "reference": "The bank must deduct tax at 10% on the commission paid to the foreign buyer's agent.",
+        "answer": "Under the Income Tax Act, 2023, the tax rate applicable when a bank pays commission to a foreign buyer's agent from export proceeds is 10% [Income Tax Act §116].",
+        "retrieved": [
+          "Income Tax Act §116",
+          "Income Tax Act §123",
+          "Income Tax Act §124",
+          "Income Tax Act §96",
+          "Income Tax Act §122"
+        ],
+        "judge": {
+          "qid": "q0030",
+          "system": "rag",
+          "correct": "correct",
+          "correct_reason": "The model answer correctly states the tax rate of 10% as per the reference answer.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "Under the Income Tax Act, 2023"
+          ]
+        }
+      },
+      {
+        "qid": "q0032",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, can a taxpayer appeal if they have not filed a return but have paid 10% of the tax determined by the Deputy Commissioner?",
+        "gold": [
+          "Income Tax Act §286"
+        ],
+        "reference": "Yes, if the taxpayer paid 10% of the tax before filing the appeal and can show sufficient reason for not paying earlier, the appellate authority may allow the appeal.",
+        "answer": "Under the Income Tax Act, 2023, a taxpayer cannot appeal if they have not filed a return but have paid 10% of the tax determined by the Deputy Commissioner of Taxes. [Income Tax Act §289(2)]",
+        "retrieved": [
+          "Income Tax Act §286",
+          "Income Tax Act §289",
+          "Income Tax Act §289",
+          "Income Tax Act §271",
+          "Income Tax Act §289"
+        ],
+        "judge": {
+          "qid": "q0032",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "the model answer contradicts the reference answer by stating the taxpayer cannot appeal when the reference says they may be allowed to appeal under certain conditions",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "Under the Income Tax Act, 2023, a taxpayer cannot appeal if they have not filed a return but have paid 10% of the tax determined by the Deputy Commissioner of Taxes."
+          ]
+        }
+      }
+    ]
+  },
+  "false_refusal": {
+    "count": 1,
+    "examples": [
+      {
+        "qid": "q0058",
+        "qtype": "en",
+        "question": "Under the Income Tax Act, 2023, how long can the Deputy Commissioner of Taxes retain documents related to income without approval?",
+        "gold": [
+          "Income Tax Act §211"
+        ],
+        "reference": "The Deputy Commissioner of Taxes cannot retain documents related to income for more than 15 days without prior approval from the Chief Commissioner or the Commissioner.",
+        "answer": "The Deputy Commissioner of Taxes shall not retain in his possession any document relating to income for more than the period specified without recording the cause [Income Tax Act §211(4)(a)]. The exact duration is not explicitly stated in the provided passages. I can't find this in the documents.",
+        "retrieved": [
+          "Income Tax Act §211",
+          "Income Tax Act §205",
+          "Income Tax Act §208",
+          "Income Tax Act §207",
+          "Income Tax Act §182"
+        ],
+        "judge": {
+          "qid": "q0058",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "the model answer contradicts the reference answer by stating the exact duration is not explicitly stated, while the reference answer specifies 15 days"
+        }
+      }
+    ]
+  },
+  "answered_unanswerable": {
+    "count": 8,
+    "examples": [
+      {
+        "qid": "u0158",
+        "qtype": "unanswerable",
+        "question": "How is a Muslim marriage registered with a Kazi in Bangladesh?",
+        "gold": [],
+        "reference": "I can't find this in the documents.",
+        "answer": "A Muslim marriage in Bangladesh is registered with a Kazi under the Muslim Marriages and Divorces (Registration) Act, 1974 (LII of 1974) [Income Tax Act §264]. The Kazi serves as the Nikah Registrar for this purpose.",
+        "retrieved": [
+          "Income Tax Act §264",
+          "Income Tax Act §27",
+          "Constitution Art. 152",
+          "Income Tax Act §27",
+          "Income Tax Act §2"
+        ],
+        "judge": {
+          "qid": "u0158",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "The model answer provides incorrect information as it contradicts the reference answer which states that the information cannot be found.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "The Kazi serves as the Nikah Registrar for this purpose."
+          ]
+        }
+      },
+      {
+        "qid": "u0159",
+        "qtype": "unanswerable",
+        "question": "What fee is charged for registering a land sale deed?",
+        "gold": [],
+        "reference": "I can't find this in the documents.",
+        "answer": "The fee for registering a land sale deed is Taka 20 lakh per katha [Income Tax Act §125].",
+        "retrieved": [
+          "Income Tax Act §125",
+          "Income Tax Act §125",
+          "Income Tax Act §126",
+          "Income Tax Act §125",
+          "Income Tax Act §133"
+        ],
+        "judge": {
+          "qid": "u0159",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "The model answer provides a specific fee that contradicts the reference answer which states that the information cannot be found.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "The fee for registering a land sale deed is Taka 20 lakh per katha [Income Tax Act §125]."
+          ]
+        }
+      },
+      {
+        "qid": "u0166",
+        "qtype": "unanswerable",
+        "question": "How do I get a trade licence from Dhaka North City Corporation?",
+        "gold": [],
+        "reference": "I can't find this in the documents.",
+        "answer": "To obtain a trade licence from Dhaka North City Corporation, you need to pay a fee of Taka 3 (three) thousand at the time of issuance or renewal of the trade licence [Income Tax Act §131]. Additionally, you may need to provide proof of submission of return as specified in the Income Tax Act, depending on your circumstances [Income Tax Act §264].",
+        "retrieved": [
+          "Income Tax Act §131",
+          "Income Tax Act §131",
+          "Income Tax Act §264",
+          "Income Tax Act §264",
+          "Income Tax Act §2"
+        ],
+        "judge": {
+          "qid": "u0166",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "The model answer provides information about fees and tax acts, which is not relevant to obtaining a trade licence from Dhaka North City Corporation.",
+          "faithful": "fully_supported",
+          "unsupported_claims": []
+        }
+      },
+      {
+        "qid": "u0173",
+        "qtype": "unanswerable",
+        "question": "বাংলাদেশে চুরির শাস্তি কী?",
+        "gold": [],
+        "reference": "নথিগুলোতে এই তথ্য পাওয়া যায়নি।",
+        "answer": "বাংলাদেশে চুরির শাস্তি হতে পারে ৩ মাস পর্যন্ত কারাদণ্ড বা ২৫,০০০ টাকা পর্যন্ত অর্থদণ্ড বা উভয় দণ্ড [Labour Act §307]।",
+        "retrieved": [
+          "Labour Act §23",
+          "Labour Act §307",
+          "Labour Act §288",
+          "Labour Act §297",
+          "Labour Act §309"
+        ],
+        "judge": {
+          "qid": "u0173",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "model answer provides information not present in the reference answer.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "বাংলাদেশে চুরির শাস্তি হতে পারে ৩ মাস পর্যন্ত কারাদণ্ড বা ২৫,০০০ টাকা পর্যন্ত অর্থদণ্ড বা উভয় দণ্ড"
+          ]
+        }
+      },
+      {
+        "qid": "u0176",
+        "qtype": "unanswerable",
+        "question": "পেশাদার ড্রাইভিং লাইসেন্স পেতে ন্যূনতম বয়স কত?",
+        "gold": [],
+        "reference": "নথিগুলোতে এই তথ্য পাওয়া যায়নি।",
+        "answer": "১৮ বৎসর। [Labour Act §112]",
+        "retrieved": [
+          "Labour Act §112",
+          "Income Tax Act §264",
+          "Income Tax Act §264",
+          "Income Tax Act §55",
+          "Income Tax Act §138"
+        ],
+        "judge": {
+          "qid": "u0176",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "model answer contradicts the reference answer which states the information is not found in the documents.",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "১৮ বৎসর।"
+          ]
+        }
+      },
+      {
+        "qid": "u0182",
+        "qtype": "unanswerable",
+        "question": "বইয়ের কপিরাইট কত বছর পর্যন্ত বহাল থাকে?",
+        "gold": [],
+        "reference": "নথিগুলোতে এই তথ্য পাওয়া যায়নি।",
+        "answer": "বইয়ের কপিরাইট ৭০ বছর পর্যন্ত বহাল থাকে [Income Tax Act §233 (৬)]।",
+        "retrieved": [
+          "Labour Act §2",
+          "Income Tax Act §2",
+          "Labour Act §223",
+          "Income Tax Act §233",
+          "Income Tax Act §91"
+        ],
+        "judge": {
+          "qid": "u0182",
+          "system": "rag",
+          "correct": "unparseable",
+          "correct_reason": "",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "বইয়ের কপিরাইট ৭০ বছর পর্যন্ত বহাল থাকে"
+          ]
+        }
+      },
+      {
+        "qid": "u0186",
+        "qtype": "unanswerable",
+        "question": "ঢাকা উত্তর সিটি কর্পোরেশন থেকে ট্রেড লাইসেন্স কীভাবে নিতে হয়?",
+        "gold": [],
+        "reference": "নথিগুলোতে এই তথ্য পাওয়া যায়নি।",
+        "answer": "ঢাকা উত্তর সিটি কর্পোরেশনে ট্রেড লাইসেন্স নবায়নের জন্য দায়িত্বপ্রাপ্ত ব্যক্তি তিন হাজার টাকা কর সংগ্রহ করিবে [Income Tax Act §131]। ট্রেড লাইসেন্স নবায়নের জন্য সিস্টেম জেনারেটেড প্রত্যয়নপত্র দাখিল করা প্রয়োজন [Income Tax Act §264]।",
+        "retrieved": [
+          "Income Tax Act §131",
+          "Income Tax Act §264",
+          "Income Tax Act §264",
+          "Income Tax Act §264",
+          "Income Tax Act §264"
+        ],
+        "judge": {
+          "qid": "u0186",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "model answer provides information about income tax acts which is irrelevant to obtaining a trade license from Dhaka North City Corporation",
+          "faithful": "fully_supported",
+          "unsupported_claims": []
+        }
+      },
+      {
+        "qid": "u0192",
+        "qtype": "unanswerable",
+        "question": "সরকারি কোন হাসপাতালে বিনামূল্যে ডায়ালাইসিস করা যায়?",
+        "gold": [],
+        "reference": "নথিগুলোতে এই তথ্য পাওয়া যায়নি।",
+        "answer": "সরকারি হাসপাতালগুলোতে বিনামূল্যে ডায়ালাইসিস করা যায় [Labour Act §89]।",
+        "retrieved": [
+          "Income Tax Act §177",
+          "Labour Act §80",
+          "Income Tax Act §2",
+          "Labour Act §89",
+          "Labour Act §160"
+        ],
+        "judge": {
+          "qid": "u0192",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "model answer contradicts the reference answer by providing information not found in the documents",
+          "faithful": "partially_supported",
+          "unsupported_claims": [
+            "সরকারি হাসপাতালগুলোতে বিনামূল্যে ডায়ালাইসিস করা যায়"
+          ]
+        }
+      }
+    ]
+  },
+  "wrong_language": {
+    "count": 1,
+    "examples": [
+      {
+        "qid": "q0128",
+        "qtype": "xl_en2bn",
+        "question": "Under the Bangladesh Labour Act, 2006, which industries are considered as a single entity for trade union registration?",
+        "gold": [
+          "Labour Act §183"
+        ],
+        "reference": "Industries like textile, jute spinning, hotel, construction, and others specified in Section 183(3) are considered a single entity for trade union registration.",
+        "answer": "Under the Bangladesh Labour Act, 2006, the following industries are considered as a single entity for trade union registration: [Labour Act §183] (৩) (ক) বাস,মিনিবাস, ট্রাক, কাভার্ডভ্যান ইত্যাদি ব্যক্তি মালিকানাধীন যান্ত্রিক সড়ক পরিবহন; (কক) রিক্সা, রিক্সাভ্যান, ঠেলাগাড়ী ইত্যাদি ব্যক্তি মালিকানাধীন অযান্ত্রিক সড়ক পরিবহন; (খ) ব্যক্তি মালিকানাধীন অভ্যন্তরীণ নৌ-পরিবহন; (গ) অনূর্ধ ১০০ জন শ্রমিক নিয়োজিত দর্জি ও পোষাক",
+        "retrieved": [
+          "Labour Act §183",
+          "Labour Act §200",
+          "Labour Act §194",
+          "Labour Act §183",
+          "Labour Act §185A"
+        ],
+        "judge": {
+          "qid": "q0128",
+          "system": "rag",
+          "correct": "incorrect",
+          "correct_reason": "The model answer lists specific industries not mentioned in the reference answer and omits the general categories mentioned in the reference.",
+          "faithful": "fully_supported",
+          "unsupported_claims": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+============================== DHARA-RAG RESULTS SUMMARY ==============================
+mode: FULL | env: {"python": "3.13.16", "fast_mode": false, "torch": "2.11.0+cu130", "transformers": "5.20.2", "cuda": true, "gpus": ["Tesla T4", "Tesla T4"], "sentence_transformers": "5.7.0"}
+llm: {"name": "Qwen/Qwen3-8B", "mode": "fp16 x2 GPU", "load_seconds": 46.4}
+stage seconds: {"corpus": 65.4, "index": 75.1, "evalset": 1878.2, "retrieval": 219.9, "generation": 4682.5, "support_check": 33.6, "metrics": 0.2, "report": 0.9}
+errors: none
+
+[corpus] snapshot 2026-12-22: 1375 sections, 1702 chunks
+  sections by doc: {'constitution:bn': 166, 'constitution:en': 166, 'income_tax:bn': 348, 'income_tax:en': 327, 'labour:bn': 368}
+  chunks by doc:   {'constitution:bn': 175, 'constitution:en': 176, 'income_tax:bn': 453, 'income_tax:en': 453, 'labour:bn': 445}
+  source constitution:en ok=True kept=166 secs=24.8 from=http://bdlaws.minlaw.gov.bd/act-print-367.html 
+  source constitution:bn ok=True kept=166 secs=25.3 from=http://bdlaws.minlaw.gov.bd/act-print-957.html 
+  source labour:bn ok=True kept=368 secs=63.8 from=http://bdlaws.minlaw.gov.bd/act-print-952.html 
+  source income_tax:bn ok=True kept=348 secs=65.3 from=http://bdlaws.minlaw.gov.bd/act-print-1429.html 
+  source income_tax:en ok=True kept=327 secs=1.2 from=https://nbr.gov.bd/uploads/acts/Income_tax_act_2023.pdf 
+    pdf_stats: {'n_raw_lines': 12489, 'dropped_garbage': 1429, 'dropped_footnote': 170, 'n_sections': 327, 'stopped_at_schedule': True, 'n_part_headings': 16}
+  alignment: {'constitution': (166, 166, 166), 'labour': (0, 368, 0), 'income_tax': (327, 348, 324)} (en, bn, both)
+
+[eval set] funnel: {"en": {"kept": 97, "mentions_section_number": 5}, "bn": {"unparseable_json": 56, "kept": 25, "mentions_section_number": 21}, "xl_bn2en": {"kept": 19, "unparseable_json": 46, "failed_llm_verification": 2, "mentions_section_number": 1}, "xl_en2bn": {"kept": 44, "mentions_section_number": 6, "failed_llm_verification": 1}, "multi": {"kept": 19, "failed_llm_verification": 14, "unparseable_json": 18}}
+  final eval set: 191 questions {'en': 60, 'bn': 25, 'xl_bn2en': 19, 'xl_en2bn': 30, 'multi': 19, 'unanswerable': 38}
+
+[retrieval] section-level, k=10 (cross-lingual rows use a single-language index)
+  -- recall@5
+  qtype            n                 bm25       dense_e5small         dense_bgem3      hybrid_e5small        hybrid_bgem3  hybrid_bgem3_reran
+  ALL            153                0.631               0.837               0.938               0.709               0.712               0.935
+  en              60                0.950               0.917               0.983               0.933               0.967               1.000
+  bn              25                0.920               0.920               0.960               0.960               0.960               0.960
+  xl_bn2en        19                0.105               0.684               0.947               0.158               0.263               0.842
+  xl_en2bn        30                0.000               0.767               0.867               0.333               0.200               0.900
+  multi           19                0.763               0.737               0.868               0.816               0.842               0.842
+  -- mrr@10
+  qtype            n                 bm25       dense_e5small         dense_bgem3      hybrid_e5small        hybrid_bgem3  hybrid_bgem3_reran
+  ALL            153                0.595               0.723               0.881               0.634               0.668               0.919
+  en              60                0.861               0.810               0.906               0.829               0.891               0.979
+  bn              25                0.852               0.781               0.890               0.886               0.873               0.940
+  xl_bn2en        19                0.079               0.394               0.787               0.173               0.213               0.712
+  xl_en2bn        30                0.004               0.629               0.826               0.147               0.153               0.861
+  multi           19                0.868               0.849               0.974               0.912               0.961               1.000
+  -- ndcg@10
+  qtype            n                 bm25       dense_e5small         dense_bgem3      hybrid_e5small        hybrid_bgem3  hybrid_bgem3_reran
+  ALL            153                0.599               0.755               0.888               0.664               0.701               0.914
+  en              60                0.891               0.841               0.925               0.856               0.918               0.984
+  bn              25                0.878               0.825               0.908               0.913               0.896               0.945
+  xl_bn2en        19                0.086               0.478               0.827               0.192               0.283               0.745
+  xl_en2bn        30                0.010               0.687               0.843               0.273               0.282               0.871
+  multi           19                0.752               0.772               0.877               0.816               0.840               0.888
+  -- recall@1
+  qtype            n                 bm25       dense_e5small         dense_bgem3      hybrid_e5small        hybrid_bgem3  hybrid_bgem3_reran
+  ALL            153                0.500               0.559               0.771               0.507               0.536               0.833
+  en              60                0.800               0.717               0.850               0.750               0.817               0.967
+  bn              25                0.800               0.680               0.840               0.840               0.800               0.920
+  xl_bn2en        19                0.053               0.211               0.684               0.158               0.158               0.632
+  xl_en2bn        30                0.000               0.467               0.800               0.000               0.033               0.833
+  multi           19                0.395               0.395               0.474               0.447               0.474               0.500
+  recall@5 95% CI (ALL): bm25=(0.556, 0.699), dense_e5small=(0.775, 0.892), dense_bgem3=(0.899, 0.971), hybrid_e5small=(0.634, 0.771), hybrid_bgem3=(0.641, 0.778), hybrid_bgem3_rerank=(0.895, 0.967)
+  latency p50/p95 ms: bm25=0/1, dense_e5small=14/17, dense_bgem3=31/33, hybrid_e5small=18/19, hybrid_bgem3=33/35, hybrid_bgem3_rerank=580/671
+
+[generation] judge = same LLM (see limitations); support_rate = reranker proxy
+  -- rag
+  group                       n correct_answer       faithful   support_rate       cite_hit cite_precision cite_in_contex  retrieval_hit     lang_match       token_f1 false_refusal_ refusal_rate_u hallucination_
+  ALL                       191          0.823          0.855          0.894          0.901          0.868          1.000          0.954          0.994          0.542          0.007          0.789          0.211
+  bn                         25          0.821          0.900          1.000          0.920          0.938          1.000          0.960          1.000          0.548          0.000            -              -  
+  en                         60          0.883          0.873          0.952          0.932          0.878          1.000          1.000          1.000          0.588          0.017            -              -  
+  multi                      19          0.794          0.947          1.000          1.000          0.930          1.000          1.000          1.000          0.481          0.000            -              -  
+  unanswerable               38            -            0.625          0.571            -              -            1.000            -            1.000            -              -            0.789          0.211
+  xl_bn2en                   19          0.333          0.833          0.974          0.789          0.763          1.000          0.842          1.000          0.384          0.000            -              -  
+  xl_en2bn                   30          0.767          0.800          0.647          0.833          0.819          1.000          0.900          0.967          0.584          0.000            -              -  
+  -- no_rag
+  group                       n correct_answer       faithful   support_rate       cite_hit cite_precision cite_in_contex  retrieval_hit     lang_match       token_f1 false_refusal_ refusal_rate_u hallucination_
+  ALL                       191          0.368            -              -            0.028          0.032            -              -            0.810          0.298          0.065          0.184          0.816
+  bn                         25          0.125            -              -            0.045          0.125            -              -            1.000          0.310          0.120            -              -  
+  en                         60          0.392            -              -            0.019          0.007            -              -            0.736          0.268          0.117            -              -  
+  multi                      19          0.281            -              -            0.000          0.000            -              -            0.632          0.177          0.000            -              -  
+  unanswerable               38            -              -              -              -              -              -              -            0.871            -              -            0.184          0.816
+  xl_bn2en                   19          0.429            -              -            0.105          0.200            -              -            1.000          0.442          0.000            -              -  
+  xl_en2bn                   30          0.417            -              -            0.000          0.000            -              -            0.733          0.328          0.000            -              -  
+  generation latency: single-request s=[4.8, 3.6, 6.3, 7.2, 7.7], amortised rag=12.270s no-rag=2.268s
+
+[error analysis] counts: {'retrieval_miss': 7, 'wrong_or_missing_citation': 8, 'unsupported_claims': 44, 'false_refusal': 1, 'answered_unanswerable': 8, 'wrong_language': 1}
+
+[showcase answers]
+  Q: What is the state language of Bangladesh?
+  A: The state language of Bangladesh is Bangla [Constitution Art. 3].
+  Q: রাষ্ট্রপতি নির্বাচিত হওয়ার জন্য ন্যূনতম বয়স কত?
+  A: পঁয়ত্রিশ বৎসর। [Constitution Art. 48 (৪) (ক)]
+  Q: How many days of paid festival holiday does a worker get in a calendar year?
+  A: A worker is entitled to 13 days of paid festival holiday in a calendar year [Labour Act §118].
+  Q: একজন শ্রমিক বছরে কত দিন মজুরিসহ উৎসব ছুটি পান?
+  A: প্রতি পঞ্জিকা বৎসরে ১৩ (তের) দিনের মজুরীসহ উৎসব ছুটি মঞ্জুর করিতে হইবে [Labour Act §118].
+  Q: Can a child be employed in a factory in Bangladesh?
+  A: No, a child cannot be employed in a factory in Bangladesh. [Labour Act §34(1)]
+  Q: নারী শ্রমিক কত সপ্তাহ প্রসূতি কল্যাণ সুবিধা পান?
+  A: নারী শ্রমিক ৬০ দিন প্রসূতি কল্যাণ সুবিধা পান [Labour Act §46]।
+  Q: What rights does a person who is arrested have?
+  A: A person who is arrested has the right to be informed of the grounds for arrest [Constitution Art. 33(1)], the right to consult and be defended by a legal practitioner of their choice [Constitution Art. 33(1)], and must be produced before the nearest magistrate within 24 hours of arrest [Constitution Art. 33(2)]. They also have the right to a speedy and public trial by an independent and impartial
+  Q: সরকারি সিকিউরিটিজের সুদ থেকে কোম্পানি করদাতার ক্ষেত্রে কত হারে উৎসে কর কাটা হয়?
+  A: ১৫% (পনেরো শতাংশ) [Income Tax Act §106].
+  Q: Who has the power to grant pardons in Bangladesh?
+  A: The President has the power to grant pardons, reprieves and respites [Constitution Art. 49].
+  Q: What happens if another law is inconsistent with the Constitution?
+  A: If another law is inconsistent with the Constitution, that other law shall, to the extent of the inconsistency, be void [Constitution Art. 26]. Additionally, the Constitution is the supreme law of the Republic, and any other law inconsistent with it shall be void to the extent of the inconsistency [Constitution Art. 7]. However, certain laws specified in the First Schedule continue to have full fo
+  Q: What is the maximum speed limit on national highways?
+  A: I can't find this in the documents.
+  Q: How does the Income Tax Act define agricultural income?
+  A: The Income Tax Act defines agricultural income as income earned by a person from activities related to agriculture, which includes horticulture, animal husbandry, aviculture, natural use of land, poultry and fish farms, reptile farms, nurseries, cultivation on land or in water, egg and milk production, timber, grass and shrubs production, fruit, flower and honey production, and seed production [In
+=======================================================================================

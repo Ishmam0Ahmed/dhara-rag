@@ -1,0 +1,12 @@
+# Full pipeline (Kaggle, 2x T4). The tests and the site build need only Python 3.11+ and pytest.
+torch>=2.3
+transformers>=4.51
+sentence-transformers>=3.0
+accelerate
+bitsandbytes
+numpy
+pymupdf
+lxml
+beautifulsoup4
+requests
+pytest

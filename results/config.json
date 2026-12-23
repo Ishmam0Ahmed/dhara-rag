@@ -1,0 +1,28 @@
+{
+  "fast_mode": false,
+  "seed": 42,
+  "work_dir": "/kaggle/working",
+  "cache_dir": "/kaggle/working/_cache",
+  "llm_candidates": [
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "Qwen/Qwen3-4B"
+  ],
+  "dense_model": "BAAI/bge-m3",
+  "small_dense_model": "intfloat/multilingual-e5-small",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "max_chunk_chars": 1800,
+  "skip_sources": [],
+  "k_eval": 10,
+  "rerank_pool": 30,
+  "k_context": 5,
+  "context_chars": 1500,
+  "n_en": 60,
+  "n_bn": 60,
+  "n_xl_bn2en": 40,
+  "n_xl_en2bn": 30,
+  "n_multi": 30,
+  "oversample": 1.7,
+  "max_new_tokens": 320,
+  "batch_prompt_tokens": 24000
+}

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhara (ধারা) · ask Bangladeshi law, in Bangla or English</title>
+<meta name="description" content="A bilingual retrieval-augmented QA system over the Constitution, Labour Act and Income Tax Act of Bangladesh, with citations and an honest evaluation. Search runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235a1a1f'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23e2bd62' font-family='Georgia,serif'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Tiro+Bangla&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leather:#4a151a; --leather-2:#2c0d10; --leather-3:#6b2228;
+  --gold:#e2bd62; --gold-2:#b98d2f; --gold-dim:#8f6d2c;
+  --paper:#f4ecd8; --paper-2:#ebdfc2; --paper-edge:#d8c89f;
+  --ink:#2a1f17; --ink-2:#5b4a3a; --ink-3:#8a7660;
+  --river:#0a7fa0; --river-2:#5fb3c9; --blood:#a32d2d; --ochre:#b07d1e;
+  --ok:#2f6b3a; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --display:"Cormorant Garamond","Tiro Bangla",Georgia,serif;
+  --body:"Source Serif 4","Tiro Bangla",Georgia,serif;
+  --bn:"Tiro Bangla","Source Serif 4",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--leather-2);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+[lang=bn],.bn{font-family:var(--bn)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- leather & paper surfaces ---------- */
+.leather{background:
+  radial-gradient(ellipse at 20% 0%,rgba(255,200,150,.08),transparent 55%),
+  radial-gradient(ellipse at 80% 100%,rgba(0,0,0,.35),transparent 60%),
+  linear-gradient(160deg,var(--leather-3),var(--leather) 40%,var(--leather-2));
+  color:var(--paper);position:relative}
+.leather::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.paper{background:var(--paper);background-image:
+  radial-gradient(ellipse at 10% 10%,rgba(255,255,255,.55),transparent 50%),
+  radial-gradient(ellipse at 90% 90%,rgba(160,120,60,.10),transparent 55%);}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px;position:relative}
+.foil{background:linear-gradient(100deg,#9d7426 0%,#f3d78b 22%,#c99a3d 40%,#fff0bf 52%,#b88a33 70%,#e9c66d 100%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 9s ease-in-out infinite}
+@keyframes foil{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.tooled{border:1px solid rgba(226,189,98,.45);box-shadow:inset 0 0 0 4px rgba(0,0,0,.15),inset 0 0 0 5px rgba(226,189,98,.25)}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(44,13,16,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(226,189,98,.25)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:52px}
+.topbar .mark{font-family:var(--display);font-size:22px;color:var(--gold);text-decoration:none;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.topbar nav{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;flex:1}
+.topbar nav a{color:#e9dcc0;text-decoration:none;font-size:14px;white-space:nowrap;opacity:.8;letter-spacing:.04em}
+.topbar nav a:hover{opacity:1;color:var(--gold)}
+.topbar .gh{font-family:var(--mono);font-size:12px;color:var(--gold);border:1px solid rgba(226,189,98,.5);padding:4px 10px;border-radius:3px;text-decoration:none;white-space:nowrap}
+/* ---------- hero ---------- */
+.hero{padding:64px 0 0;overflow:hidden}
+.hero .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#d9c28b;opacity:.85}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(54px,9vw,112px);line-height:.95;margin:.18em 0 .08em;letter-spacing:-.01em}
+.hero h1 .bn{font-weight:400;font-size:.78em;margin-left:.15em}
+.hero .lede{max-width:700px;font-size:20px;color:#efe3c8}
+.hero .lede em{color:var(--gold);font-style:normal}
+.etym{display:flex;gap:28px;flex-wrap:wrap;margin:26px 0 6px;font-size:15px;color:#e3d3b0}
+.etym div{border-left:2px solid var(--gold-dim);padding-left:12px;max-width:300px}
+.etym b{font-family:var(--bn);color:var(--gold);font-weight:400;font-size:19px}
+.river-hero{display:block;width:100%;height:220px;margin-top:18px}
+.seals{display:flex;gap:16px;flex-wrap:wrap;margin:-8px 0 0;padding-bottom:40px}
+.seal{flex:1 1 200px;padding:14px 16px;border-radius:4px;background:rgba(0,0,0,.18)}
+.seal .n{font-family:var(--display);font-size:42px;font-weight:700;line-height:1;color:var(--gold)}
+.seal .n small{font-size:22px;color:#cdb27a;font-weight:500}
+.seal .l{font-size:14px;color:#e6d7b8;margin-top:4px}
+/* ---------- section scaffold ---------- */
+section.chapter{padding:70px 0}
+.chapter-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.chapter-head .no{font-family:var(--mono);font-size:13px;color:var(--ink-3);letter-spacing:.1em}
+.leather .chapter-head .no{color:#cbb07a}
+.chapter-head h2{font-family:var(--display);font-size:clamp(34px,4.6vw,50px);font-weight:700;margin:0;line-height:1.05}
+.chapter-head h2 .bn{font-weight:400;font-size:.7em;color:var(--ink-3);margin-left:8px}
+.leather .chapter-head h2 .bn{color:#cdb27a}
+.chapter .intro{max-width:760px;color:var(--ink-2);font-size:18px;margin:4px 0 26px}
+.leather .chapter .intro,.leather .intro{color:#e6d7b8}
+.rule{height:12px;margin:0 0 26px;background:
+  linear-gradient(var(--ink-3),var(--ink-3)) 0 3px/100% 1px no-repeat,
+  linear-gradient(var(--ink-3),var(--ink-3)) 0 8px/100% 1px no-repeat;opacity:.35}
+/* ---------- reading desk (search) ---------- */
+.desk{background:linear-gradient(180deg,#3a2216,#2a170f);border-radius:8px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.slip,.opinion,.card,.dossier,dialog{color:var(--ink)}
+.slip{background:var(--paper);border-radius:3px;padding:18px;position:relative;box-shadow:0 2px 0 var(--paper-edge),0 10px 25px rgba(0,0,0,.25)}
+.slip::after{content:"";position:absolute;left:46px;top:0;bottom:0;width:1px;background:rgba(163,45,45,.35)}
+.qrow{display:flex;gap:10px;align-items:center;position:relative;z-index:1}
+.qrow .pen{font-family:var(--display);font-size:30px;color:var(--blood);width:30px;text-align:center;flex:none}
+#q{flex:1;min-width:0;font:inherit;font-size:20px;border:0;border-bottom:1px solid var(--ink-3);background:transparent;padding:8px 2px;color:var(--ink);outline:none}
+#q:focus{border-bottom-color:var(--river)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:3px;font-size:15px;letter-spacing:.03em}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 0 40px;font-size:14px;color:var(--ink-2);position:relative;z-index:1}
+.seg{display:inline-flex;border:1px solid var(--ink-3);border-radius:3px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:5px 11px;font-size:13.5px;color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{border:1px dashed rgba(226,189,98,.55);background:rgba(226,189,98,.07);color:#f0e2c2;border-radius:2px;padding:6px 10px;font-size:14px;text-align:left;max-width:100%}
+.chip:hover{background:rgba(226,189,98,.18)}
+.chip .tag{font-family:var(--mono);font-size:10.5px;color:var(--gold);margin-right:6px;letter-spacing:.06em}
+.desk .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;color:#d9c8a4;font-size:14px}
+.desk select{max-width:100%;flex:1 1 300px;font:inherit;font-size:14px;background:#24130c;color:#f0e2c2;border:1px solid rgba(226,189,98,.4);border-radius:3px;padding:7px}
+.status{font-family:var(--mono);font-size:12px;color:#cdb27a;margin-top:12px;min-height:1.2em}
+.meter{height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;margin-top:6px;display:none}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+/* answer panel */
+.verdict{display:none;margin-top:22px;gap:18px;grid-template-columns:1fr 1fr}
+.verdict.on{display:grid}
+.opinion{background:var(--paper);border-radius:3px;padding:20px 20px 18px;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.opinion.mem{background:#e9e1cf;filter:saturate(.75)}
+.opinion h3{margin:0 0 2px;font-family:var(--display);font-size:24px}
+.opinion .who{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.04em}
+.opinion .ans{font-size:18px;margin:14px 0 8px;white-space:pre-wrap}
+.opinion .why{font-size:13.5px;color:var(--ink-2);border-top:1px dotted var(--ink-3);padding-top:8px;margin-top:10px}
+.stamp{position:absolute;right:14px;top:12px;font-family:var(--mono);font-weight:600;font-size:12.5px;letter-spacing:.14em;padding:5px 9px;border:2.5px solid currentColor;border-radius:4px;transform:rotate(-7deg);opacity:.88;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='80' height='40' filter='url(%23n)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='80' height='40' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stamp.good{color:var(--ok)} .stamp.part{color:var(--ochre)} .stamp.bad{color:var(--blood)} .stamp.none{color:var(--ink-3)}
+.stamp.pop{animation:thunk .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes thunk{0%{transform:rotate(-7deg) scale(2.2);opacity:0}100%{transform:rotate(-7deg) scale(1);opacity:.88}}
+.cite{font-family:var(--mono);font-size:.78em;background:rgba(10,127,160,.1);color:#075f78;border:1px solid rgba(10,127,160,.35);border-radius:2px;padding:0 5px;white-space:nowrap;cursor:pointer}
+.mem .cite{background:rgba(163,45,45,.08);color:#7d2222;border-color:rgba(163,45,45,.35)}
+.handed{font-size:13.5px;color:var(--ink-2);margin-top:10px}
+.handed .cite{margin:2px 3px 2px 0;display:inline-block}
+.refbox{grid-column:1/-1;background:rgba(244,236,216,.08);border:1px solid rgba(226,189,98,.3);border-radius:3px;padding:10px 14px;color:#eadbb9;font-size:15px}
+.refbox b{color:var(--gold);font-weight:600;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;margin-right:8px}
+.note{margin-top:16px;color:#d6c39b;font-size:14.5px}
+/* results */
+.results{margin-top:22px;display:grid;gap:14px}
+.card{background:var(--paper);border-radius:2px;padding:16px 18px 14px 58px;position:relative;box-shadow:0 1px 0 var(--paper-edge),0 6px 18px rgba(0,0,0,.22);animation:slide .4s both}
+@keyframes slide{from{transform:translateY(10px);opacity:0}}
+.card .rank{position:absolute;left:12px;top:14px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink-3);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink-2)}
+.card .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+.card h4{margin:4px 0 2px;font-size:18px;font-weight:600}
+.card .where{font-size:13px;color:var(--ink-3)}
+.card .txt{font-size:15.5px;margin:8px 0 6px;color:var(--ink)}
+.card mark{background:linear-gradient(transparent 55%,rgba(226,189,98,.65) 55%);color:inherit;padding:0 1px}
+.card .acts{display:flex;gap:14px;font-size:13px}
+.card .acts button,.card .acts a{background:none;border:0;padding:0;color:var(--river);text-decoration:underline;text-underline-offset:3px}
+.why-chip{font-family:var(--mono);font-size:10.5px;border:1px solid var(--ink-3);border-radius:2px;padding:0 5px;color:var(--ink-2)}
+.empty{color:#e2d2ae;font-style:italic;margin-top:18px}
+/* ---------- shelf ---------- */
+.shelf{display:flex;align-items:flex-end;gap:10px;padding:0 18px;min-height:330px;border-bottom:16px solid #3b2014;box-shadow:0 18px 0 -2px #26140c;position:relative;overflow-x:auto}
+.spine{flex:0 0 auto;width:86px;border-radius:4px 4px 1px 1px;position:relative;cursor:pointer;transition:transform .25s;border:0;padding:0;color:var(--paper);text-align:center;
+  background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.3)),var(--c,#5a1a1f)}
+.spine:hover,.spine[aria-pressed=true]{transform:translateY(-14px)}
+.spine .band{position:absolute;left:0;right:0;height:6px;background:linear-gradient(var(--gold),var(--gold-2));opacity:.85}
+.spine .t{position:absolute;inset:44px 6px 54px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-size:19px;font-weight:600;color:var(--gold);display:flex;align-items:center;justify-content:center;line-height:1.1}
+.spine .t.bn{font-family:var(--bn);font-weight:400;font-size:18px}
+.spine .lang{position:absolute;bottom:18px;left:0;right:0;font-family:var(--mono);font-size:11px;color:#f0deb1}
+.spine.lean{transform:rotate(-4deg) translateX(6px)}
+.shelf-card{margin-top:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.shelf-card .paper{padding:18px 20px;border-radius:3px}
+.shelf-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
+.shelf-card dt{color:var(--ink-3);font-family:var(--mono);font-size:12px;padding-top:3px}
+.shelf-card dd{margin:0}
+.align{font-size:15px;color:#e6d7b8}
+.align .bar{display:flex;height:22px;border-radius:2px;overflow:hidden;margin:6px 0 2px;gap:2px}
+.align .bar i{display:block;height:100%}
+/* ---------- bridge ---------- */
+.bridge-wrap{background:var(--paper);border-radius:4px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+#bridge{width:100%;height:auto;display:block}
+.bridge-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px}
+.bridge-read{font-size:18px}
+.bridge-read b{font-family:var(--display);font-size:30px}
+.plank{transition:transform .7s cubic-bezier(.5,0,.75,0),opacity .7s}
+.plank.fall{opacity:.28}
+/* ---------- ladder heatmap ---------- */
+.ladder{width:100%;border-collapse:separate;border-spacing:3px;font-size:15px}
+.ladder th{font-weight:600;text-align:left;font-size:13.5px;color:var(--ink-2);padding:4px 6px}
+.ladder th.c{text-align:center}
+.ladder td{text-align:center;padding:10px 4px;border-radius:2px;font-family:var(--mono);font-size:14px;position:relative;transition:background .4s}
+.ladder td.name{text-align:left;font-family:var(--body);font-size:15px;background:transparent;padding-left:6px;white-space:nowrap}
+.ladder td.name small{display:block;color:var(--ink-3);font-size:12px}
+.ladder td.lat{background:transparent;color:var(--ink-2);text-align:right;white-space:nowrap}
+.ladder tr:hover td.name{color:var(--river)}
+.scroll{overflow-x:auto}
+.scale-key{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);margin-top:8px;font-family:var(--mono)}
+.scale-key i{display:inline-block;width:130px;height:10px;border-radius:2px}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;padding:7px 9px;border-radius:3px;max-width:260px;opacity:0;transition:opacity .12s;line-height:1.35}
+/* ---------- scales ---------- */
+.scales-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center}
+#scales{width:100%;height:auto}
+#beam{transition:transform 1s cubic-bezier(.3,1.4,.5,1);transform-origin:300px 96px}
+.pan{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.scales-side .metric{display:block;width:100%;text-align:left;background:transparent;border:1px solid rgba(226,189,98,.3);color:#efe0bf;padding:12px 14px;border-radius:3px;margin-bottom:10px}
+.scales-side .metric[aria-pressed=true]{background:rgba(226,189,98,.14);border-color:var(--gold)}
+.scales-side .metric b{display:block;font-family:var(--display);font-size:21px;color:var(--gold)}
+.scales-side .metric span{font-size:14px;color:#d9c8a4}
+.bytype{margin-top:28px}
+.bytype table{width:100%;border-collapse:collapse;font-size:14.5px;color:#eadbb9}
+.bytype th,.bytype td{padding:7px 8px;border-bottom:1px solid rgba(226,189,98,.18);text-align:right}
+.bytype th:first-child,.bytype td:first-child{text-align:left}
+.bytype th{font-weight:600;color:#cdb27a;font-size:13px}
+.minibar{display:inline-block;height:8px;border-radius:2px;vertical-align:middle;margin-right:6px}
+/* ---------- case files ---------- */
+.cabinet{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.folder{border:0;background:linear-gradient(#e7c98d,#d9b571);border-radius:2px 6px 3px 3px;padding:24px 12px 14px;position:relative;text-align:left;color:var(--ink);box-shadow:0 6px 14px rgba(0,0,0,.12);transition:transform .2s}
+.folder::before{content:"";position:absolute;top:-11px;left:10px;width:58%;height:14px;background:#e7c98d;border-radius:5px 5px 0 0}
+.folder:hover,.folder[aria-pressed=true]{transform:translateY(-6px)}
+.folder[aria-pressed=true]{background:linear-gradient(#f0d9a6,#e2c180)}
+.folder .cnt{font-family:var(--display);font-size:40px;font-weight:700;line-height:1}
+.folder .nm{font-size:14px;line-height:1.25;margin-top:4px}
+.folder .of{font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-top:6px}
+.dossier{margin-top:22px;background:var(--paper);border-radius:3px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.12);position:relative;border-top:4px solid var(--blood)}
+.dossier h3{margin:0;font-family:var(--display);font-size:28px}
+.dossier .dx{color:var(--ink-2);margin:4px 0 16px;max-width:820px}
+.exhibit{border-top:1px dashed var(--ink-3);padding:14px 0 4px;display:grid;grid-template-columns:110px 1fr;gap:6px 16px;font-size:15px}
+.exhibit .k{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;padding-top:3px;text-transform:uppercase}
+.exhibit .v.q{font-weight:600}
+.exnav{display:flex;gap:8px;align-items:center;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+/* ---------- funnel ---------- */
+.drawers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.drawer{background:linear-gradient(#5a3420,#45281a);border-radius:4px;padding:14px;color:#f0e2c2;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.drawer .lbl{background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:1px;display:inline-block;margin-bottom:10px;box-shadow:0 0 0 2px #a98a52}
+.drawer .big{font-family:var(--display);font-size:38px;font-weight:700;color:var(--gold);line-height:1}
+.drawer .big small{font-size:16px;color:#d9c8a4;font-weight:500}
+.drawer .drops{font-size:13px;color:#d9c8a4;margin-top:6px}
+.cards-strip{display:flex;flex-wrap:wrap;gap:2px;margin-top:10px}
+.cards-strip i{width:7px;height:10px;border-radius:1px;background:var(--paper);opacity:.9}
+.cards-strip i.x{background:transparent;border:1px solid rgba(240,226,194,.35)}
+/* ---------- fine print ---------- */
+.fine{columns:2;column-gap:40px;font-size:15.5px;color:var(--ink-2)}
+.fine p{margin:0 0 14px;break-inside:avoid}
+.fine b{color:var(--ink)}
+.colophon{padding:36px 0 50px;font-size:14px;color:#cdb98f}
+.colophon a{color:var(--gold)}
+code{font-family:var(--mono);font-size:.86em;background:rgba(0,0,0,.06);padding:1px 4px;border-radius:2px}
+.leather code{background:rgba(255,255,255,.1)}
+/* ---------- reader modal ---------- */
+dialog{border:0;padding:0;max-width:760px;width:calc(100% - 28px);border-radius:3px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(20,6,8,.7)}
+.reader{padding:26px 28px 22px;max-height:80vh;overflow:auto}
+.reader .head{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.reader h3{font-family:var(--display);font-size:28px;margin:4px 0 2px;line-height:1.1}
+.reader .body{white-space:pre-wrap;font-size:16.5px;margin-top:14px}
+.reader .x{position:sticky;top:0;float:right;background:var(--ink);color:var(--paper);border:0;border-radius:2px;padding:4px 10px}
+@media (max-width:860px){
+  .verdict.on{grid-template-columns:1fr}
+  .shelf-card,.scales-grid{grid-template-columns:1fr}
+  .cabinet{grid-template-columns:repeat(3,1fr)}
+  .drawers{grid-template-columns:1fr 1fr}
+  .fine{columns:1}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .topbar nav{display:none}
+  .controls{margin-left:0}
+  .slip::after{display:none}
+  .card{padding-left:16px}.card .rank{position:static;width:28px;height:28px;font-size:15px;margin-bottom:6px}
+  .cabinet{grid-template-columns:1fr 1fr}
+  .drawers{grid-template-columns:1fr}
+  .exhibit{grid-template-columns:1fr}
+  .spine{width:62px}.spine .t{font-size:16px}
+  .river-hero{height:150px}
+  .stamp{position:static;display:inline-block;margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="mark" href="#top">§ Dhara</a>
+  <nav aria-label="Sections"><a href="#desk">Reading desk</a><a href="#shelf">The shelf</a><a href="#bridge-sec">The bridge</a><a href="#ladder-sec">Retrievers</a><a href="#scales-sec">With vs without</a><a href="#cases">Case files</a><a href="#fine">Fine print</a></nav>
+  <a class="gh" href="https://github.com/Ishmam0Ahmed/dhara-rag">code ↗</a>
+</div></header>
+
+<section class="hero leather" id="top"><div class="wrap">
+  <div class="eyebrow">Bilingual RAG · Bangladeshi law · honest evaluation</div>
+  <h1><span class="foil">Dhara</span><span class="bn foil" lang="bn">ধারা</span></h1>
+  <p class="lede">Ask a question about the <em>Constitution</em>, the <em>Labour Act</em> or the <em>Income Tax Act</em> of Bangladesh, in Bangla or English. Dhara finds the sections that answer it, and an 8B model answers <em>only from those sections, with citations</em>. Every number on this page comes from the evaluation run.</p>
+  <div class="etym">
+    <div><b lang="bn">ধারা</b> &nbsp;section: the numbered clause of an Act you cite in court.</div>
+    <div><b lang="bn">ধারা</b> &nbsp;stream: what flows from a source. Answers here flow from the law, not from memory.</div>
+  </div>
+  <svg class="river-hero" id="riverHero" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="seals" id="seals"></div>
+</div></section>
+
+<section class="chapter leather" id="desk" style="background:linear-gradient(#2c0d10,#1f0a0c)"><div class="wrap">
+  <div class="chapter-head"><span class="no">I.</span><h2>The reading desk <span class="bn" lang="bn">পাঠকক্ষ</span></h2></div>
+  <p class="intro">Write a question on the slip. Search runs here in your browser over all 1,702 passages: <b>exact words</b> (BM25, instant) or <b>meaning</b> (the same multilingual-e5-small model the evaluation used, downloaded once). For the 203 questions in the evaluation, you also see what Qwen3-8B answered with the library and without it, and how the judge graded each answer.</p>
+  <div class="desk">
+    <div class="slip">
+      <form class="qrow" id="qform" autocomplete="off">
+        <span class="pen" aria-hidden="true">§</span>
+        <label class="sr" for="q">Your question</label>
+        <input id="q" placeholder="e.g. শ্রমিক বছরে কত দিন উৎসব ছুটি পান? · Who can grant a pardon?" >
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="controls">
+        <span>Find by</span>
+        <span class="seg" id="modeSeg" role="group" aria-label="Search mode">
+          <button type="button" data-mode="bm25" aria-pressed="true">exact words</button>
+          <button type="button" data-mode="dense" disabled title="Load meaning search first">meaning</button>
+          <button type="button" data-mode="hybrid" disabled title="Load meaning search first">both</button>
+        </span>
+        <span>in</span>
+        <span class="seg" id="langSeg" role="group" aria-label="Language of the law">
+          <button type="button" data-lang="" aria-pressed="true">both languages</button>
+          <button type="button" data-lang="en">English</button>
+          <button type="button" data-lang="bn" class="bn">বাংলা</button>
+        </span>
+        <button type="button" class="btn ghost" id="bookPill" hidden style="padding:5px 11px;font-size:13.5px;border-style:dashed"></button>
+        <button type="button" class="btn ghost" id="loadDense" style="padding:5px 11px;font-size:13.5px">Load meaning search (≈120 MB)</button>
+      </div>
+    </div>
+    <div class="meter" id="meter"><i></i></div>
+    <div class="status" id="status">Opening the library…</div>
+    <div class="chips" id="chips"></div>
+    <div class="row2">
+      <label for="allq">Or pick any evaluated question:</label>
+      <select id="allq"><option value="">— 203 questions, by type —</option></select>
+      <button type="button" class="btn ghost" id="surprise" style="color:#f0e2c2;border-color:rgba(226,189,98,.55)">Surprise me</button>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <div class="results" id="results" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="chapter paper" id="shelf"><div class="wrap">
+  <div class="chapter-head"><span class="no">II.</span><h2>The shelf <span class="bn" lang="bn">আইনের তাক</span></h2></div>
+  <p class="intro">Five official texts, scraped from bdlaws.minlaw.gov.bd and the NBR's authentic English Income Tax PDF on 22 December 2026. Book height = number of passages. Pick a book to see where it came from, and to limit the reading desk to it.</p>
+  <div class="shelf" id="shelfRow"></div>
+  <div class="shelf-card">
+    <div class="paper" id="bookCard" style="box-shadow:0 8px 22px rgba(0,0,0,.08)"></div>
+    <div class="leather tooled" style="padding:18px 20px;border-radius:3px">
+      <div class="align" id="alignBox"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="chapter paper" id="bridge-sec" style="background:var(--paper-2)"><div class="wrap">
+  <div class="chapter-head"><span class="no">III.</span><h2>The bridge <span class="bn" lang="bn">ভাষার সেতু</span></h2></div>
+  <p class="intro">The hardest questions are asked in one language about a law that exists only in the other (the Labour Act has no English text here, for example). Each plank is one question; a plank is laid when the right section shows up in the retriever's top 5. Keyword search cannot cross: Bangla words never match English words.</p>
+  <div class="bridge-wrap">
+    <div class="bridge-legend" style="margin:0 0 8px">
+      <span class="seg" id="dirSeg" role="group" aria-label="Direction">
+        <button type="button" data-dir="xl_en2bn" aria-pressed="true">English question → Bangla law</button>
+        <button type="button" data-dir="xl_bn2en"><span class="bn">বাংলা প্রশ্ন</span> → English law</button>
+      </span>
+      <span class="seg" id="retSeg" role="group" aria-label="Retriever"></span>
+    </div>
+    <svg id="bridge" viewBox="0 0 1000 330" role="img" aria-label="Cross-lingual bridge"></svg>
+    <div class="bridge-legend"><div class="bridge-read" id="bridgeRead"></div><div style="font-size:13.5px;color:var(--ink-3);max-width:420px">Recall@5 per question. bge-m3 is a multilingual embedding model; "+ rerank" fuses it with BM25 and re-scores with a cross-encoder.</div></div>
+  </div>
+</div></section>
+
+<section class="chapter paper" id="ladder-sec"><div class="wrap">
+  <div class="chapter-head"><span class="no">IV.</span><h2>Six ways to find a section <span class="bn" lang="bn">খোঁজার ছয় উপায়</span></h2></div>
+  <p class="intro">The same 153 answerable questions, six retrievers, five kinds of question. Darker = found more often. The last column is how long one search takes on the Kaggle T4 (median). The reranker is the most robust overall but costs half a second per query; plain bge-m3 is nearly as good at 31 ms.</p>
+  <div class="seg" id="metricSeg" role="group" aria-label="Metric" style="margin-bottom:12px">
+    <button type="button" data-m="recall@1">found at rank 1</button>
+    <button type="button" data-m="recall@5" aria-pressed="true">found in top 5</button>
+    <button type="button" data-m="mrr@10">MRR@10</button>
+  </div>
+  <div class="scroll"><table class="ladder" id="ladder"></table></div>
+  <div class="scale-key"><span>0</span><i id="rampKey"></i><span>1</span><span style="margin-left:14px">n per column in header</span></div>
+</div></section>
+
+<section class="chapter leather" id="scales-sec"><div class="wrap">
+  <div class="chapter-head"><span class="no">V.</span><h2>With the library, or from memory? <span class="bn" lang="bn">নথি বনাম স্মৃতি</span></h2></div>
+  <p class="intro">Same model (Qwen3-8B), same 191 questions. On the left it reads the top 5 sections first; on the right it answers from what it remembers. Choose what to weigh.</p>
+  <div class="scales-grid">
+    <svg id="scales" viewBox="0 0 600 400" role="img" aria-label="Scales comparing RAG and no-RAG"></svg>
+    <div class="scales-side" id="scaleSide"></div>
+  </div>
+  <div class="bytype" id="bytype"></div>
+</div></section>
+
+<section class="chapter paper" id="cases"><div class="wrap">
+  <div class="chapter-head"><span class="no">VI.</span><h2>Case files <span class="bn" lang="bn">ভুলের নথি</span></h2></div>
+  <p class="intro">Every answer the system got wrong was sorted into a folder. The biggest is not retrieval: the right section was usually found, but the model sometimes said more than the section supports. Open a folder to read real examples.</p>
+  <div class="cabinet" id="cabinet"></div>
+  <div class="dossier" id="dossier"></div>
+</div></section>
+
+<section class="chapter paper" id="evalset" style="background:var(--paper-2)"><div class="wrap">
+  <div class="chapter-head"><span class="no">VII.</span><h2>How the questions were written <span class="bn" lang="bn">প্রশ্নপত্র</span></h2></div>
+  <p class="intro">An LLM drafted questions from real sections; drafts were thrown out if the JSON was broken, if the question gave away the section number, or if a second check could not verify the answer from the section. Each card below is one surviving draft; filled cards were used. Unanswerable questions (about laws not in the library) test whether the model will admit it doesn't know.</p>
+  <div class="drawers" id="drawers"></div>
+</div></section>
+
+<section class="chapter paper" id="fine"><div class="wrap">
+  <div class="chapter-head"><span class="no">VIII.</span><h2>The fine print</h2></div>
+  <div class="rule"></div>
+  <div class="fine">
+    <p><b>The judge is the same model.</b> Correctness and faithfulness were graded by Qwen3-8B against a reference answer. Self-grading tends to be lenient; 30 judgments could not be parsed and are excluded, not counted as correct.</p>
+    <p><b>"Support rate" is a proxy.</b> It is the share of answer sentences that the bge reranker scores as entailed by the cited passages, not a human check.</p>
+    <p><b>The questions are synthetic.</b> They were generated from the same sections they test, so they are easier to retrieve than real users' questions. Paraphrased and cross-lingual questions are there to push against that.</p>
+    <p><b>Unanswerable is the weak spot.</b> With retrieval the model still answered 8 of 38 questions about laws that are not in the library, sometimes citing an unrelated Income Tax section.</p>
+    <p><b>Small corpus.</b> Three Acts, five texts, one snapshot date. Amendments after 22 December 2026 are not included. The English Income Tax text comes from a PDF, so some part headings are mis-parsed.</p>
+    <p><b>Not legal advice.</b> This is a portfolio project about retrieval and evaluation. Always read the official text, linked on every passage.</p>
+    <p><b>What runs in your browser.</b> BM25 (a JavaScript port of the Python tokenizer, tested to give the same top 5 as the Kaggle run on 135 of 153 questions; the rest are score ties) and multilingual-e5-small via transformers.js. The 8B model and bge-m3 do not; their outputs are precomputed.</p>
+    <p><b>Reproduce.</b> One Kaggle notebook (2×T4, about 2 hours): scrape → chunk → index → write and filter questions → retrieve → generate → judge → report. <code>pytest</code> recomputes every published metric from the per-question files.</p>
+  </div>
+</div></section>
+
+<footer class="leather colophon"><div class="wrap">
+  Dhara · built by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a> · <a href="https://github.com/Ishmam0Ahmed/dhara-rag">source &amp; notebook</a> · laws © Government of the People's Republic of Bangladesh, from <a href="http://bdlaws.minlaw.gov.bd/">bdlaws.minlaw.gov.bd</a> and <a href="https://nbr.gov.bd/">nbr.gov.bd</a>.
+</div></footer>
+
+<dialog id="reader"><div class="reader"><button class="x" id="readerX">close</button><div id="readerBody"></div></div></dialog>
+<div class="tip" id="tip"></div>
+
+<script>window.DHARA = /*__DATA__*/null;</script>
+<script type="module">
+import { BM25, topK, toSections, tokenize, rrf, denseScores, float16ToFloat32, indexText, detectLang, cleanText } from "./assets/search.js";
+
+const D = window.DHARA;
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (html) e.innerHTML = html; return e; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (x, d = 0) => (x * 100).toFixed(d) + "%";
+const BN_NUM = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const SVGNS = "http://www.w3.org/2000/svg";
+const svg = (tag, attrs = {}) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+const tip = $("#tip");
+function showTip(ev, html) { tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(ev.clientX + 14, innerWidth - 270); tip.style.left = x + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
+const hideTip = () => tip.style.opacity = 0;
+
+const RET_NAMES = { bm25: "BM25 (keywords)", dense_e5small: "e5-small", dense_bgem3: "bge-m3", hybrid_e5small: "e5-small + BM25", hybrid_bgem3: "bge-m3 + BM25", hybrid_bgem3_rerank: "bge-m3 + BM25 + rerank" };
+const RET_SUB = { bm25: "lexical, 0.4 ms", dense_e5small: "dense, 118M params", dense_bgem3: "dense, 568M params", hybrid_e5small: "RRF fusion", hybrid_bgem3: "RRF fusion", hybrid_bgem3_rerank: "RRF + cross-encoder" };
+const QT_NAMES = { en: "English", bn: "বাংলা", xl_en2bn: "EN → বাংলা law", xl_bn2en: "বাংলা → EN law", multi: "multi-section", unanswerable: "unanswerable" };
+const DOCS = {
+  "constitution:en": { title: "Constitution", lang: "English", c: "#5a1a1f" },
+  "constitution:bn": { title: "সংবিধান", lang: "বাংলা", c: "#6e2a1c", bn: 1 },
+  "labour:bn": { title: "শ্রম আইন ২০০৬", lang: "বাংলা", c: "#1f3b44", bn: 1 },
+  "income_tax:en": { title: "Income Tax Act 2023", lang: "English", c: "#3d3a1c" },
+  "income_tax:bn": { title: "আয়কর আইন ২০২৩", lang: "বাংলা", c: "#2e2a46", bn: 1 },
+};
+
+/* ================= hero river ================= */
+(function heroRiver() {
+  const s = $("#riverHero");
+  const defs = svg("defs");
+  const g = svg("linearGradient", { id: "rv", x1: 0, x2: 1 });
+  [["0", "#0a7fa0", .0], [".15", "#0a7fa0", .55], [".85", "#5fb3c9", .55], ["1", "#5fb3c9", 0]].forEach(([o, c, a]) => g.append(svg("stop", { offset: o, "stop-color": c, "stop-opacity": a })));
+  defs.append(g); s.append(defs);
+  const paths = [];
+  for (let k = 0; k < 4; k++) {
+    const y = 80 + k * 22, a = 26 - k * 4;
+    const d = `M-50 ${y} C 200 ${y - a}, 350 ${y + a}, 600 ${y} S 1000 ${y - a}, 1260 ${y}`;
+    const p = svg("path", { d, fill: "none", stroke: "url(#rv)", "stroke-width": 22 - k * 4, "stroke-linecap": "round", opacity: .35 + k * .12, id: "rp" + k });
+    s.append(p); paths.push(p);
+    const dash = svg("path", { d, fill: "none", stroke: "#e2bd62", "stroke-width": 1, "stroke-dasharray": "2 26", opacity: .5 });
+    dash.innerHTML = `<animate attributeName="stroke-dashoffset" from="0" to="-280" dur="${7 + k * 2}s" repeatCount="indefinite"/>`;
+    s.append(dash);
+  }
+  const words = ["ধারা ১১৮", "Art. 33", "§ 34", "অনুচ্ছেদ ৪৮", "Section 106", "ধারা ৪৬", "Art. 49", "§ 2(5)", "অনুচ্ছেদ ৩", "ধারা ২৮", "Art. 7", "§ 76"];
+  words.forEach((w, i) => {
+    const t = svg("text", { "font-size": 14 + (i % 3) * 2, fill: "#f3d78b", opacity: .78, "font-family": /[\u0980-\u09ff]/.test(w) ? "Tiro Bangla" : "JetBrains Mono" });
+    const tp = svg("textPath", { href: "#rp" + (i % 4), startOffset: "0%" });
+    tp.textContent = w;
+    const dur = 26 + (i % 5) * 6;
+    tp.innerHTML += `<animate attributeName="startOffset" from="-12%" to="105%" dur="${dur}s" begin="-${(i * 4.3) % dur}s" repeatCount="indefinite"/>`;
+    t.append(tp); s.append(t);
+  });
+})();
+
+/* ================= seals ================= */
+const G = D.gen, R = D.ret;
+$("#seals").innerHTML = [
+  [`${pct(G.rag.ALL.correct_answerable)} <small>vs ${pct(G.no_rag.ALL.correct_answerable)}</small>`, "answers judged correct, with the library vs from memory"],
+  [`${pct(R.overall.dense_bgem3["recall@5"])}`, "of questions find the right section in the top 5 (bge-m3)"],
+  [`${pct(G.rag.ALL.cite_hit)}`, "of answers cite the section the question was written from"],
+  [`${pct(G.rag.ALL.hallucination_rate_unanswerable)} <small>vs ${pct(G.no_rag.ALL.hallucination_rate_unanswerable)}</small>`, "invent an answer when the law isn't in the library"],
+].map(([n, l]) => `<div class="seal tooled"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+/* ================= library loading ================= */
+const status = $("#status");
+let CHUNKS = [], QA = [], bm25 = null, EMB = null, DIM = 384, extractor = null;
+let mode = "bm25", langFilter = "", docFilter = "";
+
+async function openLibrary() {
+  const t0 = performance.now();
+  const [ct, qa] = await Promise.all([fetch("assets/chunks.jsonl").then(r => r.text()), fetch("assets/qa.json").then(r => r.json())]);
+  CHUNKS = ct.trim().split("\n").map(l => JSON.parse(l));
+  QA = qa;
+  bm25 = new BM25(CHUNKS.map(indexText));
+  status.textContent = `Library open: ${CHUNKS.length.toLocaleString()} passages indexed in ${Math.round(performance.now() - t0)} ms. Keyword search is ready.`;
+  buildQuestionPickers();
+  const p = new URLSearchParams(location.search).get("q");
+  if (p) { $("#q").value = p; runSearch(); }
+}
+
+/* ================= meaning search (transformers.js) ================= */
+$("#loadDense").addEventListener("click", async () => {
+  const b = $("#loadDense"); b.disabled = true;
+  const meter = $("#meter"), bar = meter.querySelector("i"); meter.style.display = "block";
+  try {
+    status.textContent = "Fetching passage vectors…";
+    const buf = await fetch("assets/emb_e5small_f16.bin").then(r => r.arrayBuffer());
+    EMB = float16ToFloat32(new Uint16Array(buf));
+    status.textContent = "Downloading multilingual-e5-small (quantised) from the Hugging Face hub — once, then cached…";
+    const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1");
+    env.allowLocalModels = false;
+    const seen = {};
+    extractor = await pipeline("feature-extraction", "Xenova/multilingual-e5-small", {
+      dtype: "q8",
+      progress_callback: p => {
+        if (p.status === "progress" && p.total) { seen[p.file] = [p.loaded, p.total]; const L = Object.values(seen).reduce((a, x) => a + x[0], 0), T = Object.values(seen).reduce((a, x) => a + x[1], 0); bar.style.width = (100 * L / T).toFixed(1) + "%"; status.textContent = `Downloading model… ${(L / 1e6).toFixed(0)} / ${(T / 1e6).toFixed(0)} MB`; }
+      }
+    });
+    meter.style.display = "none";
+    document.querySelectorAll("#modeSeg button").forEach(x => { x.disabled = false; x.title = ""; });
+    b.textContent = "Meaning search ready ✓";
+    setMode("hybrid");
+    status.textContent = "Meaning search ready. Try asking in Bangla about an English-only section, or the other way round.";
+    if ($("#q").value.trim()) runSearch();
+  } catch (e) {
+    console.error(e); meter.style.display = "none"; b.disabled = false; b.textContent = "Retry meaning search";
+    status.textContent = "Could not load the model in this browser (" + (e.message || e) + "). Keyword search still works.";
+  }
+});
+async function embedQuery(q) {
+  const out = await extractor("query: " + q, { pooling: "mean", normalize: true });
+  return out.data;
+}
+
+/* ================= controls ================= */
+function setMode(m) { mode = m; document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m)); }
+$("#modeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; setMode(b.dataset.mode); if ($("#q").value.trim()) runSearch(); });
+$("#langSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; langFilter = b.dataset.lang; document.querySelectorAll("#langSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); if ($("#q").value.trim()) runSearch(); });
+$("#qform").addEventListener("submit", e => { e.preventDefault(); runSearch(); });
+
+function buildQuestionPickers() {
+  const chips = $("#chips");
+  const show = QA.filter(q => q.qtype === "showcase").slice(0, 8);
+  const contrast = t => QA.filter(q => q.qtype === t && q.judge && q.judge.correct === "correct" && q.no_rag && q.no_rag.correct === "incorrect");
+  const picks = [...show.slice(0, 2), ...contrast("xl_en2bn").slice(0, 1), ...show.slice(2, 4), ...QA.filter(q => q.qtype === "unanswerable").slice(0, 1), ...show.slice(6, 9)];
+  picks.forEach(q => {
+    const b = el("button", { type: "button", class: "chip", lang: q.lang }, `<span class="tag">${q.qtype === "showcase" ? (q.lang === "bn" ? "BN" : "EN") : q.qtype === "unanswerable" ? "NOT IN LAW" : "CROSS-LINGUAL"}</span>${esc(q.question)}`);
+    b.onclick = () => ask(q.question);
+    chips.append(b);
+  });
+  const sel = $("#allq");
+  const order = ["showcase", "en", "bn", "xl_en2bn", "xl_bn2en", "multi", "unanswerable"];
+  for (const t of order) {
+    const og = el("optgroup", { label: t === "showcase" ? "showcase (not graded)" : QT_NAMES[t] });
+    QA.filter(q => q.qtype === t).forEach(q => { const o = el("option", { value: q.qid }); o.textContent = q.question.slice(0, 110); og.append(o); });
+    sel.append(og);
+  }
+  sel.onchange = () => { const q = QA.find(x => x.qid === sel.value); if (q) ask(q.question); };
+  $("#surprise").onclick = () => { const pool = QA.filter(q => q.qtype !== "showcase"); ask(pool[Math.floor(Math.random() * pool.length)].question); };
+}
+function ask(text) { $("#q").value = text; runSearch(); $("#desk").scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+const norm = s => cleanText(s).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+
+/* ================= search ================= */
+let searchSeq = 0;
+async function runSearch() {
+  const q = $("#q").value.trim(); if (!q || !bm25) return;
+  const seq = ++searchSeq;
+  const mask = CHUNKS.map(c => (!langFilter || c.lang === langFilter) && (!docFilter || `${c.law_id}:${c.lang}` === docFilter));
+  const t0 = performance.now();
+  let ranked, why = {};
+  const bmRank = topK(bm25.scores(q), 200, mask);
+  if (mode === "bm25" || !extractor) ranked = bmRank;
+  else {
+    const qv = await embedQuery(q); if (seq !== searchSeq) return;
+    const dRank = topK(denseScores(EMB, DIM, qv), 200, mask);
+    ranked = mode === "dense" ? dRank : rrf([bmRank, dRank]);
+    const bmSet = new Map(toSections(bmRank, CHUNKS, 10).map((i, r) => [CHUNKS[i].gold_key + CHUNKS[i].lang, r + 1]));
+    const dSet = new Map(toSections(dRank, CHUNKS, 10).map((i, r) => [CHUNKS[i].gold_key + CHUNKS[i].lang, r + 1]));
+    why = { bmSet, dSet };
+  }
+  const bmScores = mode === "bm25" ? bm25.scores(q) : null;
+  const top = toSections(ranked, CHUNKS, 5).filter(i => mode !== "bm25" || bmScores[i] > 0);
+  const ms = performance.now() - t0;
+  const qLang = detectLang(q);
+  status.textContent = `${top.length} section${top.length === 1 ? "" : "s"} in ${ms < 10 ? ms.toFixed(1) : Math.round(ms)} ms · ${mode === "bm25" ? "exact words" : mode === "dense" ? "meaning" : "both, fused"} · question looks ${qLang === "bn" ? "Bangla" : "English"}`;
+  renderVerdict(q);
+  renderResults(q, top, why);
+}
+
+// The English Income Tax text is parsed from a PDF and its part headings are unreliable, so only the chapter is shown.
+const where = c => [c.law_id === "income_tax" && c.lang === "en" ? "" : c.part, c.chapter].filter(Boolean).join(" · ");
+function highlight(text, qTokens) {
+  return esc(text).replace(/[\u0980-\u09ff]+|[A-Za-z0-9]+/g, w => qTokens.has(tokenize(w)[0]) ? `<mark>${w}</mark>` : w);
+}
+function excerpt(text, qTokens, n = 330) {
+  if (text.length <= n) return text;
+  const words = [...text.matchAll(/[\u0980-\u09ff]+|[A-Za-z0-9]+/g)];
+  const hit = words.find(m => qTokens.has(tokenize(m[0])[0]));
+  let start = hit ? Math.max(0, hit.index - 90) : 0;
+  if (start > 0) { const sp = text.indexOf(" ", start); start = sp > 0 && sp < start + 30 ? sp + 1 : start; }
+  return (start > 0 ? "… " : "") + text.slice(start, start + n) + (start + n < text.length ? " …" : "");
+}
+function renderResults(q, top, why) {
+  const box = $("#results"); box.innerHTML = "";
+  const qTokens = new Set(tokenize(q));
+  if (!top.length) {
+    box.innerHTML = `<div class="empty">No passage shares a word with that question${docFilter ? " in " + DOCS[docFilter].title : langFilter ? " in this language" : ""}. ${extractor ? "Try “meaning” search." : "Keyword search can't cross languages or synonyms; load meaning search above and try again."}</div>`;
+    return;
+  }
+  top.forEach((i, r) => {
+    const c = CHUNKS[i], key = c.gold_key + c.lang, doc = DOCS[`${c.law_id}:${c.lang}`];
+    let w = "";
+    if (why.bmSet) {
+      const a = why.bmSet.get(key), b = why.dSet.get(key);
+      w = `<span class="why-chip" title="rank in each retriever">words ${a ? "#" + a : "—"} · meaning ${b ? "#" + b : "—"}</span>`;
+    }
+    const card = el("article", { class: "card", lang: c.lang, style: `animation-delay:${r * 60}ms` });
+    const full = c.text, ex = excerpt(full, qTokens);
+    card.innerHTML = `<div class="rank">${c.lang === "bn" ? BN_NUM(r + 1) : r + 1}</div>
+      <div class="meta"><span class="cite">${esc(c.cite)}</span><span>${esc(doc ? doc.title : c.law_id)} · ${doc ? doc.lang : c.lang}</span>${w}</div>
+      <h4>${esc(c.title || c.header)}</h4>
+      ${where(c) ? `<div class="where">${esc(where(c))}</div>` : ""}
+      <div class="txt">${highlight(ex, qTokens)}</div>
+      <div class="acts">${full.length > ex.length ? '<button type="button" class="more">read whole passage</button>' : ""}<a href="${esc(c.url)}" target="_blank" rel="noopener">official text ↗</a></div>`;
+    const more = card.querySelector(".more");
+    if (more) more.onclick = () => { const t = card.querySelector(".txt"); const open = more.dataset.open === "1"; t.innerHTML = highlight(open ? ex : full, qTokens); more.textContent = open ? "read whole passage" : "show less"; more.dataset.open = open ? "0" : "1"; };
+    card.querySelector(".cite").onclick = () => openReader(c.cite, c.lang);
+    box.append(card);
+  });
+}
+
+/* ================= verdict (precomputed answers) ================= */
+const STAMP = {
+  correct: ["CORRECT", "good"], partially_correct: ["PARTLY RIGHT", "part"], incorrect: ["WRONG", "bad"], unparseable: ["JUDGE UNREADABLE", "none"],
+};
+function citeify(text, lang) {
+  return esc(text).replace(/\[([^\]]{3,80})\]/g, (m, inner) => inner.split(/;\s*/).map(c => `<span class="cite" data-cite="${esc(c)}" data-lang="${lang}">${esc(c)}</span>`).join(" "));
+}
+function renderVerdict(q) {
+  const v = $("#verdict");
+  const nq = norm(q);
+  const hit = QA.find(x => norm(x.question) === nq);
+  if (!hit) {
+    v.className = "verdict"; v.innerHTML = "";
+    let n = $("#ownq"); if (!n) { n = el("div", { id: "ownq", class: "note" }); v.after(n); }
+    n.innerHTML = "This question isn't in the evaluation set, so there is no precomputed answer: an 8B model doesn't run in a browser. Below are the sections the library returns; the model would have read the top five.";
+    return;
+  }
+  const n = $("#ownq"); if (n) n.remove();
+  const j = hit.judge, nr = hit.no_rag;
+  const [s1, c1] = hit.qtype === "showcase" ? ["NOT GRADED", "none"] : (j && STAMP[j.correct]) || ["NOT GRADED", "none"];
+  const [s2, c2] = nr ? (STAMP[nr.correct] || ["NOT GRADED", "none"]) : ["NOT RUN", "none"];
+  const faith = j && j.faithful ? { fully_supported: "fully supported by the cited text", partially_supported: "partly supported by the cited text", not_supported: "not supported by the cited text", unparseable: "faithfulness unreadable" }[j.faithful] : null;
+  v.innerHTML = `
+    <div class="opinion" lang="${hit.lang}">
+      <span class="stamp ${c1} pop">${s1}</span>
+      <h3>With the library</h3>
+      <div class="who">Qwen3-8B · read the top 5 from bge-m3 + BM25 + rerank · ${QT_NAMES[hit.qtype] || hit.qtype}</div>
+      <div class="ans">${citeify(hit.answer, hit.lang)}</div>
+      <div class="handed">Sections it was handed: ${hit.context.map(id => { const c = CHUNKS.find(x => x.chunk_id === id); return c ? `<span class="cite" data-cite="${esc(c.cite)}" data-lang="${c.lang}">${esc(c.cite)}${c.lang === "bn" ? " (বাং)" : " (EN)"}</span>` : ""; }).join("")}</div>
+      ${j && j.reason ? `<div class="why"><b>Judge:</b> ${esc(j.reason)}${faith ? ` <i>(${faith}${hit.support != null ? `; ${pct(hit.support)} of sentences entailed` : ""})</i>` : ""}</div>` : hit.qtype === "showcase" ? `<div class="why">Showcase questions were answered but not graded. Check the cited section yourself.</div>` : ""}
+    </div>
+    <div class="opinion mem" lang="${hit.lang}">
+      <span class="stamp ${c2} pop" style="animation-delay:.25s">${nr ? (nr.correct === "correct" ? "CORRECT · NO SOURCES" : s2 + " · NO SOURCES") : "NO SOURCES"}</span>
+      <h3>From memory</h3>
+      <div class="who">Qwen3-8B · no retrieval · same prompt otherwise</div>
+      <div class="ans">${nr ? citeify(nr.answer, hit.lang) : "<i>The no-retrieval baseline was only run on the 191 graded questions.</i>"}</div>
+      ${nr && nr.reason ? `<div class="why"><b>Judge:</b> ${esc(nr.reason)}</div>` : ""}
+    </div>
+    ${hit.reference ? `<div class="refbox" lang="${hit.lang}"><b>REFERENCE</b>${esc(hit.reference)} ${hit.gold.length ? `<span style="opacity:.75">— written from ${hit.gold.map(esc).join(", ")}</span>` : ""}</div>` : ""}`;
+  if (hit.qtype.startsWith("xl_") && mode === "bm25") v.insertAdjacentHTML("beforeend", `<div class="refbox" style="border-style:dashed"><b>NOTE</b>This question crosses languages. The model was fed sections found by a multilingual retriever; the keyword search below cannot match ${hit.lang === "bn" ? "Bangla words to English text" : "English words to Bangla text"}, so its results miss. Load meaning search above to see the bridge in action.</div>`);
+  v.classList.add("on");
+  v.querySelectorAll(".cite").forEach(c => c.onclick = () => openReader(c.dataset.cite, c.dataset.lang));
+}
+
+/* ================= reader ================= */
+function openReader(cite, lang) {
+  const base = (cite.match(/^(.*?(?:Art\.|§)\s*\d+[A-Z]?)/) || [null, cite])[1].trim();
+  let pool = CHUNKS.filter(c => c.cite === base);
+  const pref = pool.filter(c => c.lang === lang);
+  if (pref.length) pool = pref; else if (pool.length) pool = pool.filter(c => c.lang === pool[0].lang);
+  const body = $("#readerBody");
+  if (!pool.length) body.innerHTML = `<div class="head">${esc(cite)}</div><h3>Not in the library</h3><p>The model cited <b>${esc(cite)}</b>, which does not match any section in the five texts. Citations like this are counted as wrong in the evaluation.</p>`;
+  else {
+    const c = pool[0];
+    body.innerHTML = `<div class="head">${esc(c.cite)} · ${esc(DOCS[c.law_id + ":" + c.lang]?.title || c.law_id)} · ${c.lang === "bn" ? "বাংলা" : "English"}${cite !== base ? ` · cited as ${esc(cite)}` : ""}</div>
+      <h3 lang="${c.lang}">${esc(c.title || c.header)}</h3>
+      <div class="head" lang="${c.lang}">${esc(where(c))}</div>
+      <div class="body" lang="${c.lang}">${esc(pool.map(x => x.text).join("\n"))}</div>
+      <p><a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:var(--river)">Official text ↗</a></p>`;
+  }
+  $("#reader").showModal();
+}
+$("#readerX").onclick = () => $("#reader").close();
+$("#reader").addEventListener("click", e => { if (e.target.id === "reader") $("#reader").close(); });
+
+/* ================= shelf ================= */
+function setBook(k) {
+  docFilter = k; const pill = $("#bookPill");
+  pill.hidden = !k; pill.innerHTML = k ? `only in ${DOCS[k].title} ✕` : "";
+  if (!k) document.querySelectorAll("#shelfRow .spine").forEach(x => x.setAttribute("aria-pressed", "false"));
+  if ($("#q").value.trim()) runSearch();
+}
+let resetBook = () => {};
+$("#bookPill").onclick = () => { setBook(""); resetBook(); };
+(function shelf() {
+  const row = $("#shelfRow"), stats = D.corpus;
+  const maxC = Math.max(...Object.values(stats.chunks_by_doc));
+  const keys = ["constitution:en", "constitution:bn", "labour:bn", "income_tax:en", "income_tax:bn"];
+  keys.forEach((k, i) => {
+    const d = DOCS[k], n = stats.chunks_by_doc[k];
+    const b = el("button", { type: "button", class: "spine" + (i === 2 ? "" : ""), "aria-pressed": "false", style: `--c:${d.c};height:${120 + 190 * n / maxC}px`, title: `${d.title} (${d.lang})` });
+    b.innerHTML = `<span class="band" style="top:20px"></span><span class="band" style="top:30px;height:2px"></span><span class="t ${d.bn ? "bn" : ""}">${d.title}</span><span class="band" style="bottom:40px;height:2px"></span><span class="lang">${d.lang}</span>`;
+    b.onclick = () => {
+      const on = b.getAttribute("aria-pressed") !== "true";
+      row.querySelectorAll(".spine").forEach(x => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", on); setBook(on ? k : ""); book(on ? k : null);
+    };
+    row.append(b);
+  });
+  const lean = el("div", { style: "flex:0 0 auto;width:60px;height:150px;margin-left:auto;align-self:flex-end;border-radius:3px;background:repeating-linear-gradient(90deg,#d8c89f 0 2px,#efe5cc 2px 5px);box-shadow:inset -10px 0 0 #8a6a3a;transform:rotate(-8deg);transform-origin:bottom left;opacity:.9", title: "The next Act goes here" });
+  row.append(lean);
+  function book(k) {
+    const card = $("#bookCard");
+    if (!k) { card.innerHTML = `<h3 style="font-family:var(--display);font-size:26px;margin:0 0 6px">${stats.n_sections.toLocaleString()} sections · ${stats.n_chunks.toLocaleString()} passages</h3><p style="margin:0;color:var(--ink-2)">Long sections are split into overlapping passages; every passage keeps its Act, part, chapter and section number, so a citation always points to a real clause. Median section length: ${stats.section_chars_median} characters. Pick a book to read its provenance.</p>`; return; }
+    const [law, lang] = k.split(":"), src = stats.sources.find(s => s.law_id === law && s.lang === lang);
+    card.innerHTML = `<h3 style="font-family:var(--display);font-size:26px;margin:0 0 10px" lang="${lang}">${esc(src.title)}</h3>
+      <dl><dt>SECTIONS</dt><dd>${stats.by_doc[k]} kept${src.n_dropped_omitted_or_unnumbered ? ` (${src.n_dropped_omitted_or_unnumbered} omitted/unnumbered dropped)` : ""}</dd>
+      <dt>PASSAGES</dt><dd>${stats.chunks_by_doc[k]}</dd>
+      <dt>SOURCE</dt><dd><a href="${esc(src.fetched_from)}" target="_blank" rel="noopener" style="color:var(--river);word-break:break-all">${esc(src.fetched_from)}</a></dd>
+      ${src.note ? `<dt>NOTE</dt><dd>${esc(src.note)}</dd>` : ""}
+      <dt>SHA-1</dt><dd style="font-family:var(--mono);font-size:13px">${src.sha1.slice(0, 16)}…</dd>
+      <dt>SNAPSHOT</dt><dd>${stats.snapshot_date}</dd></dl>
+      <p style="margin:12px 0 0;font-size:14.5px;color:var(--ink-2)">The reading desk is now limited to this book. <a href="#desk" style="color:var(--river)">Go ask it something ↑</a></p>`;
+  }
+  book(null); resetBook = () => book(null);
+  const al = stats.alignment;
+  $("#alignBox").innerHTML = `<div style="font-family:var(--display);font-size:24px;color:var(--gold);margin-bottom:6px">Which sections exist in both languages?</div>` +
+    [["constitution", "Constitution"], ["income_tax", "Income Tax Act"], ["labour", "Labour Act"]].map(([k, name]) => {
+      const a = al[k], onlyB = a.bn - a.both, onlyE = a.en - a.both, tot = a.both + onlyB + onlyE;
+      return `<div style="margin-top:12px">${name}: <b>${a.both}</b> in both, ${onlyB} Bangla only, ${onlyE} English only
+        <div class="bar"><i style="flex:${a.both};background:var(--gold)" title="both"></i><i style="flex:${onlyB};background:#5fb3c9" title="Bangla only"></i><i style="flex:${onlyE || 0.0001};background:#e9dcc0" title="English only"></i></div></div>`;
+    }).join("") + `<div style="font-size:13px;margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><span><i class="minibar" style="width:12px;background:var(--gold)"></i>both</span><span><i class="minibar" style="width:12px;background:#5fb3c9"></i>Bangla only</span><span><i class="minibar" style="width:12px;background:#e9dcc0"></i>English only</span></div>
+    <p style="font-size:14px;margin:12px 0 0;opacity:.85">So any English question about the Labour Act <i>has</i> to cross into Bangla. That is what the next section measures.</p>`;
+})();
+
+/* ================= bridge ================= */
+let dir = "xl_en2bn", bret = "bm25";
+const BRIDGE_RETS = ["bm25", "dense_e5small", "dense_bgem3", "hybrid_bgem3_rerank"];
+$("#retSeg").innerHTML = BRIDGE_RETS.map(r => `<button type="button" data-r="${r}" aria-pressed="${r === bret}">${RET_NAMES[r].replace(" (keywords)", "").replace("bge-m3 + BM25 + rerank", "+ rerank")}</button>`).join("");
+$("#retSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; bret = b.dataset.r; $("#retSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawBridge(); };
+$("#dirSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; dir = b.dataset.dir; $("#dirSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawBridge(true); };
+function drawBridge(rebuild) {
+  const s = $("#bridge"), W = 1000, bankW = 190, L = bankW, Rr = W - bankW, deckY = 120;
+  const rows = D.perq.filter(r => r.qtype === dir);
+  const vals = rows.map(r => r[bret]);
+  const crossed = vals.filter(v => v > 0).length;
+  if (rebuild || !s.dataset.built || s.dataset.dir !== dir) {
+    s.innerHTML = ""; s.dataset.built = 1; s.dataset.dir = dir;
+    const defs = svg("defs");
+    defs.innerHTML = `<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3c9"/><stop offset="1" stop-color="#0a7fa0"/></linearGradient>
+      <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8a7660" stroke-width="1"/></pattern>`;
+    s.append(defs);
+    s.append(svg("rect", { x: L - 10, y: 170, width: Rr - L + 20, height: 160, fill: "url(#water)", opacity: .9 }));
+    for (let k = 0; k < 5; k++) {
+      const p = svg("path", { d: `M${L - 10} ${190 + k * 26} q 40 -8 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0`, fill: "none", stroke: "#e8f4f7", "stroke-width": 1.5, opacity: .45 });
+      p.innerHTML = `<animateTransform attributeName="transform" type="translate" from="0 0" to="-80 0" dur="${3 + k}s" repeatCount="indefinite"/>`;
+      s.append(p);
+    }
+    const leftLabel = dir === "xl_en2bn" ? ["English", "questions"] : ["বাংলা", "প্রশ্ন"];
+    const rightLabel = dir === "xl_en2bn" ? ["বাংলা", "law text"] : ["English", "law text"];
+    [[0, leftLabel], [Rr, rightLabel]].forEach(([x, lab]) => {
+      s.append(svg("path", { d: `M${x} 330 L${x} ${deckY + 10} L${x + bankW} ${deckY + 10} L${x + bankW + (x ? -0 : 0)} 330 Z`, fill: "#c9b386" }));
+      s.append(svg("rect", { x, y: deckY + 10, width: bankW, height: 200, fill: "url(#hatch)", opacity: .35 }));
+      const t1 = svg("text", { x: x + bankW / 2, y: deckY - 34, "text-anchor": "middle", "font-size": 30, "font-family": /[\u0980-\u09ff]/.test(lab[0]) ? "Tiro Bangla" : "Cormorant Garamond", "font-weight": 700, fill: "#2a1f17" }); t1.textContent = lab[0];
+      const t2 = svg("text", { x: x + bankW / 2, y: deckY - 10, "text-anchor": "middle", "font-size": 15, "font-family": /[\u0980-\u09ff]/.test(lab[1]) ? "Tiro Bangla" : "Source Serif 4", fill: "#5b4a3a" }); t2.textContent = lab[1];
+      s.append(t1, t2);
+    });
+    // piers
+    [0.33, 0.66].forEach(f => s.append(svg("rect", { x: L + (Rr - L) * f - 8, y: deckY + 14, width: 16, height: 200, fill: "#7a6248" })));
+    // rails
+    s.append(svg("line", { x1: L, y1: deckY - 30, x2: Rr, y2: deckY - 30, stroke: "#5b4a3a", "stroke-width": 2, opacity: .6 }));
+    const pg = svg("g", { id: "planks" }); s.append(pg);
+    const n = rows.length, gap = 3, pw = (Rr - L - gap * (n - 1)) / n;
+    rows.forEach((r, i) => {
+      const x = L + i * (pw + gap);
+      const g = svg("g", { class: "plank", "data-i": i });
+      g.append(svg("rect", { x, y: deckY, width: pw, height: 14, rx: 1.5, fill: "#8b5e34", stroke: "#5b3a1e", "stroke-width": 1 }));
+      g.append(svg("line", { x1: x + pw / 2, y1: deckY - 30, x2: x + pw / 2, y2: deckY, stroke: "#5b4a3a", "stroke-width": 1.2, opacity: .6 }));
+      g.addEventListener("mousemove", ev => { const row = D.perq.filter(z => z.qtype === dir)[i]; const vq = row[bret]; showTip(ev, `<b>${esc(row.question)}</b><br>${vq > 0 ? "✓ right section in top 5" : "✗ not in top 5"} · ${RET_NAMES[bret]}`); });
+      g.addEventListener("mouseleave", hideTip);
+      pg.append(g);
+      s.append(svg("rect", { x, y: deckY, width: pw, height: 14, fill: "none", stroke: "#8a7660", "stroke-dasharray": "3 3", opacity: .45 }));
+    });
+  }
+  s.querySelectorAll(".plank").forEach((g, i) => {
+    const ok = vals[i] > 0;
+    g.classList.toggle("fall", !ok);
+    g.style.transform = ok ? "translate(0,0)" : `translate(0,${160 + (i % 5) * 18}px) rotate(${(i % 2 ? 1 : -1) * (10 + i % 7)}deg)`;
+    g.style.transformBox = "fill-box"; g.style.transformOrigin = "center";
+    g.style.transitionDelay = (i * 14) + "ms";
+  });
+  const rec = R.by_qtype[dir][bret]["recall@5"];
+  $("#bridgeRead").innerHTML = `<b>${crossed}</b> of ${rows.length} questions crossed with <b style="font-size:22px">${RET_NAMES[bret]}</b> · recall@5 ${pct(rec, 1)}`;
+}
+drawBridge(true);
+
+/* ================= ladder heatmap ================= */
+let metric = "recall@5";
+const ramp = t => { // single-hue river ramp, light -> dark
+  const a = [244, 236, 216], b = [6, 72, 96];
+  const k = Math.pow(t, 1.15);
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(",")})`;
+};
+$("#rampKey").style.background = `linear-gradient(90deg,${[0, .25, .5, .75, 1].map(ramp).join(",")})`;
+function drawLadder() {
+  const qts = ["en", "bn", "xl_en2bn", "xl_bn2en", "multi"];
+  const t = $("#ladder");
+  t.innerHTML = `<tr><th></th>${qts.map(q => `<th class="c">${QT_NAMES[q]}<br><span style="font-weight:400;color:var(--ink-3);font-family:var(--mono);font-size:11px">n=${R.by_qtype[q].n}</span></th>`).join("")}<th class="c">all<br><span style="font-weight:400;color:var(--ink-3);font-family:var(--mono);font-size:11px">n=${R.overall.n}</span></th><th class="c">p50 latency</th></tr>` +
+    R.configs.map(c => `<tr><td class="name">${RET_NAMES[c]}<small>${RET_SUB[c]}</small></td>${[...qts, "ALL"].map(q => {
+      const v = (q === "ALL" ? R.overall : R.by_qtype[q])[c][metric];
+      return `<td data-c="${c}" data-q="${q}" style="background:${ramp(v)};color:${v > .55 ? "#fff" : "#2a1f17"}${q === "ALL" ? ";outline:1.5px solid #2a1f17;outline-offset:-1.5px" : ""}">${v.toFixed(2)}</td>`;
+    }).join("")}<td class="lat">${fmtMs(D.lat.retrieval[c].p50_ms)}</td></tr>`).join("");
+  t.querySelectorAll("td[data-c]").forEach(td => {
+    td.onmousemove = ev => {
+      const c = td.dataset.c, q = td.dataset.q, blk = q === "ALL" ? R.overall : R.by_qtype[q], m = blk[c];
+      const ci = m["recall@5_ci95"];
+      showTip(ev, `<b>${RET_NAMES[c]}</b> · ${q === "ALL" ? "all questions" : QT_NAMES[q]}<br>found at rank 1: ${pct(m["recall@1"])}<br>found in top 5: ${pct(m["recall@5"])}${ci ? ` (95% CI ${pct(ci[0])}–${pct(ci[1])})` : ""}<br>MRR@10: ${m["mrr@10"].toFixed(3)}`);
+    };
+    td.onmouseleave = hideTip;
+  });
+}
+const fmtMs = ms => ms < 1 ? ms.toFixed(1) + " ms" : ms < 100 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(2) + " s";
+$("#metricSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; metric = b.dataset.m; $("#metricSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawLadder(); };
+drawLadder();
+
+/* ================= scales ================= */
+const SC = [
+  { k: "correct_answerable", name: "Right answers", sub: "answerable questions judged correct", good: "high" },
+  { k: "cite_hit", name: "Cites the right section", sub: "answer cites the section the question came from", good: "high" },
+  { k: "hallucination_rate_unanswerable", name: "Makes things up", sub: "answers a question the law doesn't cover", good: "low" },
+  { k: "lang_match", name: "Answers in the asker's language", sub: "reply language matches the question", good: "high" },
+];
+let scK = 0;
+(function buildScales() {
+  const s = $("#scales");
+  s.innerHTML = `<defs><linearGradient id="brass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3d78b"/><stop offset="1" stop-color="#9d7426"/></linearGradient></defs>
+    <rect x="285" y="96" width="30" height="250" fill="url(#brass)"/><path d="M220 378 L380 378 L345 346 L255 346 Z" fill="url(#brass)"/>
+    <circle cx="300" cy="96" r="14" fill="url(#brass)"/>
+    <g id="beam"><rect x="70" y="90" width="460" height="10" rx="5" fill="url(#brass)"/>
+      <g class="pan" id="panL"><line x1="80" y1="96" x2="40" y2="230" stroke="#e2bd62" stroke-width="1.5"/><line x1="80" y1="96" x2="120" y2="230" stroke="#e2bd62" stroke-width="1.5"/><path d="M20 230 Q80 270 140 230 Z" fill="url(#brass)"/><g id="wL"></g>
+        <text x="80" y="292" text-anchor="middle" font-family="Cormorant Garamond" font-size="21" font-weight="700" fill="#5fb3c9">with library</text><text id="vL" x="80" y="328" text-anchor="middle" font-family="Cormorant Garamond" font-size="38" font-weight="700" fill="#f4ecd8"></text></g>
+      <g class="pan" id="panR"><line x1="520" y1="96" x2="480" y2="230" stroke="#e2bd62" stroke-width="1.5"/><line x1="520" y1="96" x2="560" y2="230" stroke="#e2bd62" stroke-width="1.5"/><path d="M460 230 Q520 270 580 230 Z" fill="url(#brass)"/><g id="wR"></g>
+        <text x="520" y="292" text-anchor="middle" font-family="Cormorant Garamond" font-size="21" font-weight="700" fill="#e07a6c">from memory</text><text id="vR" x="520" y="328" text-anchor="middle" font-family="Cormorant Garamond" font-size="38" font-weight="700" fill="#f4ecd8"></text></g>
+    </g>`;
+  $("#scaleSide").innerHTML = SC.map((m, i) => `<button type="button" class="metric" data-i="${i}" aria-pressed="${i === 0}"><b>${m.name}</b><span>${m.sub} · ${m.good === "high" ? "higher is better" : "lower is better"}</span></button>`).join("");
+  $("#scaleSide").onclick = e => { const b = e.target.closest("button"); if (!b) return; scK = +b.dataset.i; $("#scaleSide").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); tilt(); };
+  tilt();
+})();
+function weights(g, v, cx, color) {
+  g.innerHTML = "";
+  const n = Math.round(v * 20);
+  for (let i = 0; i < n; i++) {
+    const row = Math.floor(i / 5), col = i % 5;
+    const r = svg("rect", { x: cx - 45 + col * 18 + (row % 2) * 4, y: 214 - row * 13, width: 15, height: 11, rx: 1.5, fill: color, stroke: "#2c0d10", "stroke-width": .8 });
+    r.style.opacity = 0; r.style.transition = `opacity .3s ${i * 25}ms`; g.append(r); requestAnimationFrame(() => r.style.opacity = 1);
+  }
+}
+function tilt() {
+  const m = SC[scK], a = G.rag.ALL[m.k], b = G.no_rag.ALL[m.k];
+  const ang = Math.max(-16, Math.min(16, (b - a) * 30));
+  $("#beam").style.transform = `rotate(${ang}deg)`;
+  $("#panL").style.transform = `rotate(${-ang}deg)`; $("#panL").style.transformOrigin = "80px 96px";
+  $("#panR").style.transform = `rotate(${-ang}deg)`; $("#panR").style.transformOrigin = "520px 96px";
+  weights($("#wL"), a, 80, "#0a7fa0"); weights($("#wR"), b, 520, "#a32d2d");
+  $("#vL").textContent = pct(a); $("#vR").textContent = pct(b);
+  const qts = ["en", "bn", "xl_en2bn", "xl_bn2en", "multi", "unanswerable"].filter(q => G.rag[q] && G.rag[q][m.k] != null);
+  const isC = m.k === "correct_answerable";
+  $("#bytype").innerHTML = `<table><tr><th>${m.name}, by question type</th><th>${isC ? "n graded (with / from)" : "n"}</th><th>with library</th><th>from memory</th></tr>${qts.map(q => {
+    const x = G.rag[q][m.k], y = G.no_rag[q][m.k];
+    const nn = isC ? `${D.judged.rag[q] || 0} / ${D.judged.no_rag[q] || 0} of ${G.rag[q].n}` : G.rag[q].n;
+    return `<tr><td>${QT_NAMES[q]}</td><td style="font-family:var(--mono);font-size:13px">${nn}</td><td><i class="minibar" style="width:${x * 90}px;background:#5fb3c9"></i>${pct(x)}</td><td><i class="minibar" style="width:${y * 90}px;background:#e07a6c"></i>${pct(y)}</td></tr>`;
+  }).join("")}</table><p style="font-size:13.5px;color:#cdb98f;margin-top:10px">${isC ? "Answers whose judge output couldn't be parsed are left out, so small rows are noisy: the বাংলা → English row rests on only " + D.judged.rag.xl_bn2en + " graded answers with the library. " : ""}Latency is the price: ${G_LAT()}.</p>`;
+}
+function G_LAT() { const g = D.lat.generation; return `${g.rag_amortised_seconds_mean.toFixed(1)} s per answer with retrieval vs ${g.norag_amortised_seconds_mean.toFixed(1)} s without (batched on 2×T4; longer prompts)`; }
+
+/* ================= case files ================= */
+const CASES = {
+  retrieval_miss: ["Wrong section found", "The right section was not among the five the model read, so the answer had nothing to stand on."],
+  wrong_or_missing_citation: ["Wrong citation", "The answer may be fine, but it cites a section other than the one the question came from."],
+  unsupported_claims: ["Says more than the text", "The section was found, but some sentences go beyond what it says (support rate below 1)."],
+  false_refusal: ["Refused wrongly", "The answer was in the passages, but the model said it couldn't find it."],
+  answered_unanswerable: ["Answered the unanswerable", "The law isn't in the library, but the model answered anyway, sometimes citing an unrelated section."],
+  wrong_language: ["Wrong language", "Asked in one language, answered in the other."],
+};
+const DENOM = { retrieval_miss: 153, wrong_or_missing_citation: 153, unsupported_claims: 153, false_refusal: 153, answered_unanswerable: 38, wrong_language: 191 };
+let caseK = "unsupported_claims", caseI = 0;
+(function cabinet() {
+  const c = $("#cabinet");
+  Object.keys(CASES).forEach(k => {
+    const b = el("button", { type: "button", class: "folder", "aria-pressed": k === caseK }, `<div class="cnt">${D.err[k].count}</div><div class="nm">${CASES[k][0]}</div><div class="of">of ${DENOM[k]} ${k === "answered_unanswerable" ? "unanswerable" : k === "wrong_language" ? "questions" : "answerable"}</div>`);
+    b.onclick = () => { caseK = k; caseI = 0; c.querySelectorAll(".folder").forEach(x => x.setAttribute("aria-pressed", x === b)); dossier(); };
+    c.append(b);
+  });
+  dossier();
+})();
+function dossier() {
+  const e = D.err[caseK], ex = e.examples[caseI];
+  const d = $("#dossier");
+  d.innerHTML = `<span class="stamp bad" style="top:18px;right:20px">EXHIBIT ${caseI + 1}/${e.examples.length}</span><h3>${CASES[caseK][0]}</h3><p class="dx">${CASES[caseK][1]}</p>` +
+    (ex ? `<div class="exhibit" lang="${/[\u0980-\u09ff]/.test(ex.question) ? "bn" : "en"}">
+      <div class="k">question</div><div class="v q">${esc(ex.question)} <span class="why-chip">${QT_NAMES[ex.qtype] || ex.qtype}</span></div>
+      ${ex.gold && ex.gold.length ? `<div class="k">written from</div><div class="v">${ex.gold.map(g => `<span class="cite" data-cite="${esc(g)}">${esc(g)}</span>`).join(" ")}</div>` : ""}
+      ${ex.retrieved ? `<div class="k">model read</div><div class="v">${ex.retrieved.slice(0, 5).map(g => `<span class="cite" data-cite="${esc(g)}">${esc(g)}</span>`).join(" ")}</div>` : ""}
+      <div class="k">model said</div><div class="v">${citeify(ex.answer || "", "")}</div>
+      <div class="k">reference</div><div class="v" style="color:var(--ink-2)">${esc(ex.reference)}</div>
+      ${ex.support_rate != null ? `<div class="k">support</div><div class="v">${pct(ex.support_rate)} of sentences entailed by the cited passages</div>` : ""}
+    </div>` : "<p>No examples saved.</p>") +
+    (e.examples.length > 1 ? `<div class="exnav"><button type="button" class="btn ghost" id="exPrev" style="padding:3px 10px">‹</button><span>exhibit ${caseI + 1} of ${e.examples.length}</span><button type="button" class="btn ghost" id="exNext" style="padding:3px 10px">›</button></div>` : "");
+  d.querySelectorAll(".cite").forEach(c => c.onclick = () => openReader(c.dataset.cite, c.dataset.lang || (/[\u0980-\u09ff]/.test(ex.question) ? "bn" : "en")));
+  const p = $("#exPrev"), n = $("#exNext");
+  if (p) { p.onclick = () => { caseI = (caseI - 1 + e.examples.length) % e.examples.length; dossier(); }; n.onclick = () => { caseI = (caseI + 1) % e.examples.length; dossier(); }; }
+}
+
+/* ================= eval-set drawers ================= */
+(function drawers() {
+  const f = D.funnel.funnel, used = D.evalCounts;
+  const reasons = { unparseable_json: "broken JSON", mentions_section_number: "gave away the section number", failed_llm_verification: "failed the answer check" };
+  const box = $("#drawers");
+  ["en", "bn", "xl_en2bn", "xl_bn2en", "multi"].forEach(k => {
+    const x = f[k], kept = x.kept, u = used[k];
+    const drops = Object.entries(x).filter(([r]) => r !== "kept").map(([r, n]) => `${n} ${reasons[r] || r}`).join(" · ");
+    box.append(el("div", { class: "drawer" }, `<span class="lbl">${QT_NAMES[k]}</span><div class="big">${u} <small>used · ${kept} survived</small></div><div class="drops">thrown out: ${drops || "none"}</div><div class="cards-strip">${Array.from({ length: kept }, (_, i) => `<i class="${i < u ? "" : "x"}"></i>`).join("")}</div>`));
+  });
+  box.append(el("div", { class: "drawer", style: "background:linear-gradient(#4a151a,#2c0d10)" }, `<span class="lbl">unanswerable</span><div class="big">${used.unanswerable} <small>used · ${D.funnel.n_unanswerable} written</small></div><div class="drops">Questions about laws that are <i>not</i> in the library (Penal Code, passports, marriage registration…). The right answer is “I can't find this in the documents.”</div><div class="cards-strip">${Array.from({ length: D.funnel.n_unanswerable }, (_, i) => `<i class="${i < used.unanswerable ? "" : "x"}" style="${i < used.unanswerable ? "background:#e07a6c" : ""}"></i>`).join("")}</div>`));
+})();
+
+openLibrary().catch(e => { console.error(e); status.textContent = "Could not open the library: " + e.message; });
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"model": "intfloat/multilingual-e5-small", "shape": [1702, 384], "dtype": "float16", "query_prefix": "query: "}

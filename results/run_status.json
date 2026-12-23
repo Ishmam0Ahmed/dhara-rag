@@ -1,0 +1,42 @@
+{
+  "errors": [],
+  "stage_seconds": {
+    "corpus": 65.4,
+    "index": 75.1,
+    "evalset": 1878.2,
+    "retrieval": 219.9,
+    "generation": 4682.5,
+    "support_check": 33.6,
+    "metrics": 0.2,
+    "report": 0.9
+  },
+  "env": {
+    "python": "3.13.16",
+    "fast_mode": false,
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "cuda": true,
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "sentence_transformers": "5.7.0"
+  },
+  "corpus": {
+    "n_sections": 1375,
+    "n_chunks": 1702,
+    "by_doc": {
+      "constitution:bn": 166,
+      "constitution:en": 166,
+      "income_tax:bn": 348,
+      "income_tax:en": 327,
+      "labour:bn": 368
+    },
+    "snapshot_date": "2026-12-22"
+  },
+  "llm": {
+    "name": "Qwen/Qwen3-8B",
+    "mode": "fp16 x2 GPU",
+    "load_seconds": 46.4
+  }
+}

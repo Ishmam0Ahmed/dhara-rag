@@ -1,0 +1,31 @@
+{
+  "funnel": {
+    "en": {
+      "kept": 97,
+      "mentions_section_number": 5
+    },
+    "bn": {
+      "unparseable_json": 56,
+      "kept": 25,
+      "mentions_section_number": 21
+    },
+    "xl_bn2en": {
+      "kept": 19,
+      "unparseable_json": 46,
+      "failed_llm_verification": 2,
+      "mentions_section_number": 1
+    },
+    "xl_en2bn": {
+      "kept": 44,
+      "mentions_section_number": 6,
+      "failed_llm_verification": 1
+    },
+    "multi": {
+      "kept": 19,
+      "failed_llm_verification": 14,
+      "unparseable_json": 18
+    }
+  },
+  "n_final_generated": 153,
+  "n_unanswerable": 40
+}
